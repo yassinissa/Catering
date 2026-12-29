@@ -39,7 +39,7 @@ class Migration(migrations.Migration):
                 ('size_en', models.CharField(blank=True, help_text='Example: 24 pieces', max_length=80, verbose_name='size (English)')),
                 ('size_ar', models.CharField(blank=True, max_length=80, verbose_name='size (Arabic)')),
                 ('price', models.DecimalField(blank=True, decimal_places=3, max_digits=7, null=True, validators=[django.core.validators.MinValueValidator(0.001)], verbose_name='price (KWD)')),
-                ('photo', models.ImageField(blank=True, help_text='JPG, PNG or WebP under 5 MB.', upload_to='luma/', validators=[luma.models.validate_photo_size])),
+                ('photo', models.ImageField(blank=True, max_length=255, help_text='JPG, PNG or WebP under 5 MB.', upload_to='luma/', validators=[luma.models.validate_photo_size])),
                 ('description_en', models.CharField(blank=True, max_length=300, verbose_name='what is inside (English)')),
                 ('description_ar', models.CharField(blank=True, max_length=300, verbose_name='what is inside (Arabic)')),
                 ('allergens_en', models.CharField(blank=True, help_text='Example: Nuts, dairy, gluten. Write "None" if there are none.', max_length=200, verbose_name='allergens (English)')),

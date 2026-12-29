@@ -28,6 +28,7 @@ class Booking(models.Model):
 
     # Venue
     venue_type = models.CharField(max_length=20, choices=C.VENUES)
+    setting = models.CharField('indoor / outdoor', max_length=10, choices=C.SETTINGS, blank=True)
     governorate = models.CharField(max_length=20, choices=C.GOVERNORATES)
     area = models.CharField(max_length=80)
     address = models.CharField(max_length=200, blank=True)
@@ -67,7 +68,9 @@ class Booking(models.Model):
 
     @property
     def cuisines_display(self):
-        return ', '.join(C.label(C.CUISINES, c) for c in self.cuisines) or '—'
+        from content.models import Cuisine
+        names = dict(Cuisine.objects.filter(slug__in=self.cuisines).values_list('slug', 'name_en'))
+        return ', '.join(names.get(c) or C.label(C.CUISINES, c) for c in self.cuisines) or '—'
 
     @property
     def extras_display(self):

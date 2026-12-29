@@ -120,7 +120,7 @@ class Box(models.Model):
     size_en = models.CharField('size (English)', max_length=80, blank=True, help_text='Example: 24 pieces')
     size_ar = models.CharField('size (Arabic)', max_length=80, blank=True)
     price = models.DecimalField('price (KWD)', max_digits=7, decimal_places=3, null=True, blank=True, validators=[MinValueValidator(0.001)])
-    photo = models.ImageField(upload_to='luma/', blank=True, validators=[validate_photo_size], help_text='JPG, PNG or WebP under 5 MB.')
+    photo = models.ImageField(upload_to='luma/', max_length=255, blank=True, validators=[validate_photo_size], help_text='JPG, PNG or WebP under 5 MB.')
     description_en = models.CharField('what is inside (English)', max_length=300, blank=True)
     description_ar = models.CharField('what is inside (Arabic)', max_length=300, blank=True)
     allergens_en = models.CharField('allergens (English)', max_length=200, blank=True, help_text='Example: Nuts, dairy, gluten. Write "None" if there are none.')

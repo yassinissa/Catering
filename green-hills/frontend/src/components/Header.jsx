@@ -3,8 +3,8 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, Menu, X } from 'lucide-react'
 import { useLang } from '../lib/i18n.jsx'
 import { useBooking } from '../lib/booking.jsx'
+import { useContent } from '../lib/content.jsx'
 
-const BASE = import.meta.env.BASE_URL
 export const NAV = ['about', 'cuisines', 'services', 'events', 'ramadan', 'locations']
 
 function LangButton() {
@@ -18,27 +18,22 @@ function LangButton() {
 
 export default function Header() {
   const { t } = useLang()
+  const { logo } = useContent()
   const { requestBooking } = useBooking()
   const [solid, setSolid] = useState(false)
-  const [hidden, setHidden] = useState(false)
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('')
-  const lastY = useRef(0)
   const menuBtn = useRef(null)
   const closeBtn = useRef(null)
 
-  // solid background after leaving the top, hide on scroll down, show on scroll up
+  // the bar always stays visible; it only turns solid once the page leaves the top
   useEffect(() => {
     let ticking = false
     const onScroll = () => {
       if (ticking) return
       ticking = true
       requestAnimationFrame(() => {
-        const y = window.scrollY
-        setSolid(y > 40)
-        setHidden(y > 500 && y > lastY.current + 4)
-        if (y < lastY.current - 4 || y < 500) setHidden(false)
-        lastY.current = y
+        setSolid(window.scrollY > 40)
         ticking = false
       })
     }
@@ -79,10 +74,10 @@ export default function Header() {
 
   return (
     <>
-      <header className={`header${solid ? ' is-solid' : ''}${hidden && !open ? ' is-hidden' : ''}`}>
+      <header className={`header${solid ? ' is-solid' : ''}`}>
         <div className="wrap header-inner">
           <a href="#top" className="brand" aria-label="Green Hills — home">
-            <img src={`${BASE}media/logo-light@3x.png`} alt="Green Hills" width="114" height="40" />
+            <img src={logo} alt="Green Hills" width="114" height="40" />
           </a>
           <nav className="nav-links" aria-label="Main">
             {NAV.map((id) => (
@@ -125,7 +120,7 @@ export default function Header() {
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="mobile-menu-top">
-              <img src={`${BASE}media/logo-light@3x.png`} alt="Green Hills" width="114" height="40" style={{ height: 40, width: 'auto' }} />
+              <img src={logo} alt="Green Hills" width="114" height="40" style={{ height: 40, width: 'auto' }} />
               <button ref={closeBtn} type="button" className="menu-btn" aria-label={t.nav.close} onClick={() => setOpen(false)}>
                 <X size={20} aria-hidden="true" />
               </button>

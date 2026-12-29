@@ -1,16 +1,18 @@
 # Green Hills Catering — website
 
 Arabic / English catering website with an event-booking form.
-**Frontend:** React (Vite) · **Backend:** Django (bookings saved to the Django admin panel).
+**Frontend:** React (Vite) · **Backend:** Django (bookings and all website content managed in the Django admin panel).
 
 ```
 green-hills/
 ├── frontend/              React website
-│   ├── public/media/      ← photos (img/), videos (videos/), logo
+│   ├── public/media/      ← the original photos, videos and logo
 │   └── src/content/
-│       ├── site.js        ← EDIT HERE: dishes, events, Ramadan, locations, phone, WhatsApp, email
-│       └── strings.js     ← EDIT HERE: headings, buttons, form text (EN + AR)
-└── backend/               Django: booking API + admin panel
+│       ├── site.js        ← built-in content (copied into the admin on first setup) + booking-form options
+│       └── strings.js     ← buttons and booking-form text (EN + AR); headings are editable in the admin
+└── backend/
+    ├── bookings/          booking API + bookings admin
+    └── content/           website content admin (texts, photos, videos, menus, restaurants, social links)
 ```
 
 ## Run it in VS Code (recommended)
@@ -57,20 +59,43 @@ python manage.py runserver
 While designing, run `npm run dev` in `frontend` (http://localhost:5180) next to
 `python manage.py runserver`. The dev server reloads on every save and forwards booking requests to Django.
 
-## Things to fill in before launch
+## Editing the website (admin → Website content)
 
-Open `frontend/src/content/site.js`:
+Everything below is changed at `/admin` and shows on the website as soon as you press **Save** (reload the page).
+No rebuild is needed.
 
-1. **CONTACT**: Green Hills' own phone, WhatsApp (digits only, e.g. `96512345678`), email and Instagram. Empty values stay hidden.
-2. **BRANDS**: Wok n Roll, Dine and Luma, with each branch's hours, phone and map link. Brand logos live in
-   `frontend/public/media/brands/` (square images, 300×300 px or larger look sharpest).
-3. **Dishes**: the sample menus are suggestions. Change them to your real dishes.
-4. **Photos**: put new photos in `frontend/public/media/img/`, then change the file name in `site.js`
-   (e.g. `image: img('arabic-ouzi.jpg')`). Use JPG, about 1400px wide, under 400 KB.
-5. **Logo**: the current logo file is small (232×82). Send a large PNG or SVG and replace
-   `frontend/public/media/logo-light@3x.png` (used on the dark header) and `logo@3x.png`.
+| Admin page | What you can change |
+|---|---|
+| **Contact, logo & photos** | phone, WhatsApp, email, the logo, the two "Who we are" photos |
+| **Social media links** | add / edit / hide / reorder Instagram, TikTok, Snapchat, X, Facebook, YouTube, LinkedIn… (shown in the footer) |
+| **Page texts** | every heading and paragraph in English and Arabic. Filter by section on the right. Put `*stars*` around words in a title to make them green italic. Select texts → *Restore the original text* to undo |
+| **Videos** | upload/replace reels, captions, order, hide; pick which three play in the top banner |
+| **Cuisines** | add new cuisines, change photo, tagline and sample menu dishes |
+| **Service styles / Event types** | change names, descriptions, photos, order, hide (these can't be added: their ids are saved with bookings) |
+| **Ramadan packages** | add / edit / hide, with photos |
+| **Luma Ramadan offer items** | the cakes and iced drinks: names, prices, photos, order. Hide all of them and the whole section disappears. Its headings and dates are under **Page texts → Luma Ramadan offer** |
+| **Restaurants** | Wok n Roll, Dine, Luma (or new ones): logo, Instagram, hotline, branches with hours, phone and map link |
 
-After any change, run `npm run build` again inside `frontend`.
+Every list has **Position** (lower shows first) and **Show on website** columns you can change right in the list.
+
+Photos: JPG/PNG/WebP up to 10 MB, about 1400px wide. Videos: MP4, vertical, up to 60 MB (shorter is faster for visitors).
+
+The content was copied from `frontend/src/content/site.js` and `strings.js` on the first `migrate`. Those files are
+now only the fallback for a static preview, so change things in the admin instead.
+
+**Before launch:** fill in Green Hills' phone, WhatsApp and email, add the social links, and replace the sample dishes
+with your real menus.
+
+### Photos & videos on Render (Cloudinary)
+
+Render's free plan erases uploaded files at every deploy, so uploads are kept on **Cloudinary** (free: 25 GB).
+
+1. Create a free account at https://cloudinary.com.
+2. On the Cloudinary **Dashboard**, copy the **API environment variable**: it looks like
+   `cloudinary://123456789:abcDEF@your-cloud-name`.
+3. Render → the `green-hills` service → **Environment** → add `CLOUDINARY_URL` with that value → **Save** (it redeploys).
+
+Until this is set, the admin shows a warning on every upload page. Locally, uploads are saved in `backend/media/`.
 
 ## The bookings admin
 
@@ -84,7 +109,7 @@ After any change, run `npm run build` again inside `frontend`.
 **Email alerts (optional):** copy `backend/.env.example` to `backend/.env`, set
 `BOOKING_NOTIFY_EMAILS` and the SMTP settings, and every new booking is emailed to the team.
 
-## Luma · Ramadan delivery offer (`/luma`)
+## Luma pre-orders (`/luma`)
 
 Customers pre-order boxes for delivery and pay **cash**. Everything is filled in from `/admin`, no code needed:
 
@@ -95,18 +120,29 @@ Customers pre-order boxes for delivery and pay **cash**. Everything is filled in
 4. **Orders**: change status, record cash, and export the orders or a *Kitchen list* (total boxes per day).
 
 While orders are closed, customers see "Pre-orders open soon". Staff signed in to the admin see a preview at `/luma`.
-Uploaded photos are saved in `backend/uploads/` (or `MEDIA_ROOT`). Keep that folder and the database on a persistent disk.
+Box photos are stored like the other uploads (Cloudinary on Render). New orders are emailed to `BOOKING_NOTIFY_EMAILS`.
+The cakes and drinks shown on the homepage are a separate list (*Luma Ramadan offer items*).
 
-## Going live (production)
+## Going live on Render
 
-1. Copy `backend/.env.example` to `backend/.env` and set `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=0`,
-   `DJANGO_ALLOWED_HOSTS` and `DJANGO_CSRF_TRUSTED_ORIGINS` for your domain.
-2. `cd frontend && npm ci && npm run build`
-3. `cd backend && pip install -r requirements.txt gunicorn && python manage.py migrate && python manage.py collectstatic --noinput`
-4. Run `gunicorn greenhills.wsgi --bind 0.0.0.0:8000` behind Nginx with HTTPS.
-   WhiteNoise serves the website files, videos and admin styles itself.
+The repository includes `render.yaml` (at the repository root) and `green-hills/build.sh`.
 
-SQLite is fine to start with. For high volume, switch `DATABASES` in `greenhills/settings.py` to PostgreSQL.
+1. On render.com: **New → Blueprint** → connect GitHub → choose the **Catering** repository → **Apply**.
+2. Render asks for the secret values:
+   - `DJANGO_SUPERUSER_USERNAME`, `DJANGO_SUPERUSER_EMAIL`, `DJANGO_SUPERUSER_PASSWORD`: your admin login (created on the first deploy)
+   - `CLOUDINARY_URL`: for photo/video uploads, see *Photos & videos on Render* above
+   - `BOOKING_NOTIFY_EMAILS`: optional, leave empty for now
+3. Wait for the first deploy (about 5 minutes). Your site is live at `https://green-hills.onrender.com` (or the name Render shows),
+   and the admin panel at `/admin`.
+
+Every push to GitHub redeploys automatically.
+
+Free-plan limits:
+- the website sleeps after 15 minutes without visitors; the next visitor waits about a minute
+- the free database **expires after 30 days**. Upgrade it to a paid plan in Render before then, or bookings are deleted.
+
+Own domain: Render → the `green-hills` service → **Settings → Custom Domains**, then add the DNS records it shows, and add the
+domain to `DJANGO_ALLOWED_HOSTS` and `DJANGO_CSRF_TRUSTED_ORIGINS` (with `https://`) in **Environment**.
 
 ## Built-in protection on the booking form
 - Validation in the browser and again on the server (dates, Kuwaiti phone number, guest count, allowed options)
@@ -117,5 +153,5 @@ SQLite is fine to start with. For high volume, switch `DATABASES` in `greenhills
 ## Tests
 
 ```bash
-cd backend && python manage.py test bookings
+cd backend && python manage.py test bookings content luma
 ```

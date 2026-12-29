@@ -1,5 +1,6 @@
 import { MotionConfig } from 'framer-motion'
 import { LangProvider, useLang } from './lib/i18n.jsx'
+import { ContentProvider } from './lib/content.jsx'
 import { BookingProvider } from './lib/booking.jsx'
 import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
@@ -9,6 +10,7 @@ import Cuisines from './components/Cuisines.jsx'
 import Services from './components/Services.jsx'
 import Events from './components/Events.jsx'
 import Ramadan from './components/Ramadan.jsx'
+import LumaOffer from './components/LumaOffer.jsx'
 import Reels from './components/Reels.jsx'
 import Process from './components/Process.jsx'
 import Locations from './components/Locations.jsx'
@@ -31,6 +33,7 @@ function Page() {
         <Services />
         <Events />
         <Ramadan />
+        <LumaOffer />
         <Reels />
         <Process />
         <Locations />
@@ -45,11 +48,13 @@ function Page() {
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <LangProvider>
-        <BookingProvider>
-          <Page />
-        </BookingProvider>
-      </LangProvider>
+      <ContentProvider>
+        <LangProvider>
+          <BookingProvider>
+            <Page />
+          </BookingProvider>
+        </LangProvider>
+      </ContentProvider>
     </MotionConfig>
   )
 }

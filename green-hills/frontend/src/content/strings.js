@@ -1,4 +1,5 @@
-/* Interface text (buttons, headings, form labels) in English and Arabic. */
+/* Interface text (buttons, headings, form labels) in English and Arabic.
+ * Headings and paragraphs can be changed in the admin (/admin → Page texts); the booking form's labels live only here. */
 export const STRINGS = {
   en: {
     nav: { about: 'About', cuisines: 'Cuisines', services: 'Services', events: 'Events', ramadan: 'Ramadan', locations: 'Our brands', book: 'Book your event', menu: 'Menu', close: 'Close' },
@@ -6,7 +7,7 @@ export const STRINGS = {
     langLabel: 'Switch to Arabic',
     hero: {
       eyebrow: 'Catering · Kuwait',
-      title1: 'Five kitchens.',
+      title1: 'Six kitchens.',
       title2: 'One table.',
       lead: 'Arabic, Lebanese, Chinese, Japanese and Mediterranean catering for weddings, banks, hotels, chalets and every gathering in between.',
       cta: 'Book your event',
@@ -17,17 +18,19 @@ export const STRINGS = {
     about: {
       eyebrow: 'Who we are',
       title: 'A Kuwaiti catering house with *a world on the menu.*',
-      p1: 'Green Hills started with one idea: a host should not have to choose between the food their family grew up with and the food their guests travel for. So we built one team that cooks five cuisines properly, each with its own chefs, its own spices and its own fire.',
+      p1: 'Green Hills started with one idea: a host should not have to choose between the food their family grew up with and the food their guests travel for. So we built one team that cooks six cuisines properly, each with its own chefs, its own spices and its own fire.',
       p2: 'We plan the menu with you, cook it fresh in our central kitchen, bring the stations, the staff and the tableware, and leave the venue the way we found it.',
       pillars: [
         { t: 'Cooked fresh, on the day', d: 'Nothing is reheated from the day before.' },
         { t: 'One team, start to finish', d: 'The person who plans your menu is there on the night.' },
         { t: 'Any size', d: 'A diwaniya of twenty or a hall of a thousand.' },
       ],
+      badgeNum: '5',
+      badgeText: 'kitchens',
     },
     cuisines: {
       eyebrow: 'What we cook',
-      title: 'Choose a kitchen, *or mix all five.*',
+      title: 'Choose a kitchen, *or mix all six.*',
       sample: 'Sample menu',
       note: 'Every menu is tailored to your event. These are a few favourites.',
       ask: 'Ask for this menu',
@@ -48,6 +51,20 @@ export const STRINGS = {
       cta: 'Plan a Ramadan event',
       lumaTitle: 'Luma · Ramadan delivery offer',
       lumaText: 'Ramadan boxes delivered to your door. Cash on delivery.',
+    },
+    offer: {
+      eyebrow: 'Luma · Ramadan delivery offer',
+      title: 'Whole cakes and iced drinks, *delivered for Ramadan.*',
+      lead: "Four whole cakes in Luma's signature gift box and eight iced drinks, made to share at your Ramadan table.",
+      openLabel: 'Pre-orders open',
+      open: '2nd week of January',
+      launchLabel: 'Launch',
+      launch: '2nd week of February',
+      cta: 'Message Luma on Instagram',
+      cakesTitle: 'The whole cake collection',
+      cakeTag: 'Whole round cake · Luma gift box',
+      drinksTitle: 'Iced drinks',
+      currency: 'KD',
     },
     reels: {
       eyebrow: 'From our kitchen',
@@ -95,6 +112,7 @@ export const STRINGS = {
         cuisinesHint: 'Choose one or more.',
         budget: 'Budget per guest',
         venueType: 'Venue',
+        setting: 'Indoor or outdoor?',
         governorate: 'Governorate',
         area: 'Area',
         areaPh: 'e.g. Salmiya',
@@ -149,7 +167,7 @@ export const STRINGS = {
     langLabel: 'التبديل إلى الإنجليزية',
     hero: {
       eyebrow: 'تموين وضيافة · الكويت',
-      title1: 'خمسة مطابخ.',
+      title1: 'ستة مطابخ.',
       title2: 'مائدة واحدة.',
       lead: 'تموين عربي، لبناني، صيني، ياباني ومتوسطي للأعراس والبنوك والفنادق والشاليهات، ولكل مناسبة بينها.',
       cta: 'احجز مناسبتك',
@@ -160,17 +178,19 @@ export const STRINGS = {
     about: {
       eyebrow: 'من نحن',
       title: 'بيت ضيافة كويتي، *وقائمته من كل العالم.*',
-      p1: 'بدأت جرين هيلز بفكرة واحدة: المضيف لا يجب أن يختار بين الأكل الذي تربّى عليه وبين الأكل الذي يسافر ضيوفه من أجله. لذلك بنينا فريقًا واحدًا يطبخ خمسة مطابخ كما يجب، لكل مطبخ طهاته وبهاراته وناره.',
+      p1: 'بدأت جرين هيلز بفكرة واحدة: المضيف لا يجب أن يختار بين الأكل الذي تربّى عليه وبين الأكل الذي يسافر ضيوفه من أجله. لذلك بنينا فريقًا واحدًا يطبخ ستة مطابخ كما يجب، لكل مطبخ طهاته وبهاراته وناره.',
       p2: 'نخطط القائمة معك، ونطهوها طازجة في مطبخنا المركزي، ونحضر المحطات وطاقم الضيافة والأواني، ونترك المكان كما وجدناه.',
       pillars: [
         { t: 'طازج في يوم المناسبة', d: 'لا شيء يُعاد تسخينه من اليوم السابق.' },
         { t: 'فريق واحد من البداية للنهاية', d: 'من يخطط قائمتك يكون حاضرًا ليلة المناسبة.' },
         { t: 'أي حجم', d: 'ديوانية لعشرين شخصًا أو قاعة لألف.' },
       ],
+      badgeNum: '٥',
+      badgeText: 'مطابخ',
     },
     cuisines: {
       eyebrow: 'ماذا نطبخ',
-      title: 'اختر مطبخًا، *أو امزج الخمسة.*',
+      title: 'اختر مطبخًا، *أو امزج الستة.*',
       sample: 'قائمة مقترحة',
       note: 'كل قائمة تُصمم حسب مناسبتك. هذه بعض الأطباق المفضلة.',
       ask: 'اطلب هذه القائمة',
@@ -191,6 +211,20 @@ export const STRINGS = {
       cta: 'خطط لمناسبة رمضانية',
       lumaTitle: 'لوما · عرض رمضان للتوصيل',
       lumaText: 'بوكسات رمضان توصلك إلى باب البيت. الدفع نقدًا عند الاستلام.',
+    },
+    offer: {
+      eyebrow: 'لوما · عرض توصيل رمضان',
+      title: 'كيك كامل ومشروبات مثلّجة، *نوصلها لك في رمضان.*',
+      lead: 'أربع كيكات كاملة في علبة هدايا لوما المميزة وثمانية مشروبات مثلّجة، لتشاركها على مائدتك الرمضانية.',
+      openLabel: 'بدء الطلب المسبق',
+      open: 'الأسبوع الثاني من يناير',
+      launchLabel: 'الانطلاق',
+      launch: 'الأسبوع الثاني من فبراير',
+      cta: 'راسل لوما على إنستغرام',
+      cakesTitle: 'مجموعة الكيك الكامل',
+      cakeTag: 'كيكة دائرية كاملة · علبة هدايا لوما',
+      drinksTitle: 'المشروبات المثلّجة',
+      currency: 'د.ك',
     },
     reels: {
       eyebrow: 'من مطبخنا',
@@ -238,6 +272,7 @@ export const STRINGS = {
         cuisinesHint: 'اختر واحدًا أو أكثر.',
         budget: 'الميزانية للضيف',
         venueType: 'المكان',
+        setting: 'داخلي أم خارجي؟',
         governorate: 'المحافظة',
         area: 'المنطقة',
         areaPh: 'مثال: السالمية',

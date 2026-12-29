@@ -32,7 +32,7 @@ function BoxCard({ box, qty, setQty, t, L }) {
   return (
     <article className="luma-box">
       <div className={`luma-photo${box.photo ? '' : ' is-empty'}`}>
-        <img src={box.photo ? API + box.photo : LOGO} alt={box.photo ? L(box.name) : ''} loading="lazy" />
+        <img src={box.photo ? (box.photo.startsWith('/') ? API : '') + box.photo : LOGO} alt={box.photo ? L(box.name) : ''} loading="lazy" />
       </div>
       <div className="luma-box-body">
         <h3>{L(box.name)}</h3>

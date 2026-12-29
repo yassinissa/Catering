@@ -18,6 +18,7 @@ def payload(**over):
         'cuisines': ['arabic', 'lebanese'],
         'budget': '20-35',
         'venue_type': 'hall',
+        'setting': 'indoor',
         'governorate': 'hawalli',
         'area': 'Salmiya',
         'address': 'Hall 3',
@@ -51,10 +52,11 @@ class BookingApiTests(TestCase):
         self.assertEqual(b.guests, 250)
         self.assertEqual(b.cuisines, ['arabic', 'lebanese'])
         self.assertEqual(b.status, 'new')
+        self.assertEqual(b.setting, 'indoor')
         self.assertRegex(ref, r'^GH-\d{6}-[A-Z2-9]{4}$')
 
     def test_optional_fields_can_be_empty(self):
-        r = self.post(payload(start_time=None, budget='', address='', extras=[], email='', notes=''))
+        r = self.post(payload(start_time=None, setting='', budget='', address='', extras=[], email='', notes=''))
         self.assertEqual(r.status_code, 201, r.content)
 
     def test_rejects_past_date_bad_phone_and_no_cuisine(self):
@@ -108,3 +110,23 @@ class BookingApiTests(TestCase):
         self.assertIn('Test Customer', r.content.decode('utf-8'))
         self.assertEqual(self.client.get('/admin/bookings/booking/').status_code, 200)
         self.assertEqual(self.client.get(f'/admin/bookings/booking/{ids[0]}/change/').status_code, 200)
+
+
+class AdminLoginTests(TestCase):
+    def setUp(self):
+        from django.contrib.auth.models import User
+        User.objects.create_superuser('yassi', 'owner@example.com', 'Pass-12345')
+
+    def test_login_with_username(self):
+        self.assertTrue(self.client.login(username='yassi', password='Pass-12345'))
+
+    def test_login_with_email_any_case(self):
+        self.assertTrue(self.client.login(username='Owner@Example.com', password='Pass-12345'))
+
+    def test_wrong_password_fails(self):
+        self.assertFalse(self.client.login(username='owner@example.com', password='nope'))
+
+    def test_admin_form_accepts_email(self):
+        r = self.client.post('/admin/login/?next=/admin/', {'username': 'owner@example.com', 'password': 'Pass-12345'})
+        self.assertEqual(r.status_code, 302)
+        self.assertEqual(self.client.get('/admin/').status_code, 200)
