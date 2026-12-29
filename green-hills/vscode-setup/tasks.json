@@ -20,8 +20,8 @@
     {
       "label": "Django server (bookings API + admin)",
       "type": "shell",
-      "windows": { "command": "cd backend; .\\.venv\\Scripts\\python.exe manage.py runserver 0.0.0.0:8000" },
-      "command": "cd backend && ./.venv/bin/python manage.py runserver 0.0.0.0:8000",
+      "windows": { "command": "cd backend; .\\.venv\\Scripts\\python.exe manage.py runserver 0.0.0.0:8010" },
+      "command": "cd backend && ./.venv/bin/python manage.py runserver 0.0.0.0:8010",
       "isBackground": true,
       "problemMatcher": [],
       "presentation": { "group": "run", "panel": "dedicated" }

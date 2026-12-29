@@ -20,8 +20,8 @@ def _client_ip(request):
     return (fwd.split(',')[0].strip() if fwd else request.META.get('REMOTE_ADDR')) or None
 
 
-def _rate_limited(ip):
-    key = f'booking-rate:{ip}'
+def _rate_limited(ip, scope='booking-rate'):
+    key = f'{scope}:{ip}'
     count = cache.get(key, 0)
     if count >= settings.BOOKING_RATE_LIMIT:
         return True

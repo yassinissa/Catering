@@ -62,6 +62,11 @@ export default function Ramadan() {
             </Reveal>
           ))}
         </div>
+        <a className="luma-promo" href="/luma">
+          <img src={`${import.meta.env.BASE_URL}media/brands/luma.jpg`} alt="" loading="lazy" />
+          <span><b>{r.lumaTitle}</b><span>{r.lumaText}</span></span>
+          <ArrowRight size={24} aria-hidden="true" />
+        </a>
       </div>
     </section>
   )

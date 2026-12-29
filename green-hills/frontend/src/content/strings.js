@@ -46,6 +46,8 @@ export const STRINGS = {
       title: 'Iftar, ghabga and suhoor, *delivered and served.*',
       lead: 'Daily iftar for offices and families, ghabga nights for teams and majlis, and suhoor spreads that last until dawn. Book early: Ramadan dates fill first.',
       cta: 'Plan a Ramadan event',
+      lumaTitle: 'Luma · Ramadan delivery offer',
+      lumaText: 'Ramadan boxes delivered to your door. Cash on delivery.',
     },
     reels: {
       eyebrow: 'From our kitchen',
@@ -187,6 +189,8 @@ export const STRINGS = {
       title: 'فطور وغبقة وسحور، *نوصلها ونقدّمها.*',
       lead: 'فطور يومي للمكاتب والعائلات، وليالي غبقة للفرق والمجالس، وموائد سحور حتى الفجر. احجز مبكرًا، فمواعيد رمضان تمتلئ أولًا.',
       cta: 'خطط لمناسبة رمضانية',
+      lumaTitle: 'لوما · عرض رمضان للتوصيل',
+      lumaText: 'بوكسات رمضان توصلك إلى باب البيت. الدفع نقدًا عند الاستلام.',
     },
     reels: {
       eyebrow: 'من مطبخنا',

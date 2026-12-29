@@ -54,6 +54,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'bookings',
+    'luma',
 ]
 
 MIDDLEWARE = [
@@ -111,6 +112,10 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 STATICFILES_DIRS = [FRONTEND_DIST] if FRONTEND_DIST.exists() else []
 WHITENOISE_INDEX_FILE = False
 WHITENOISE_MAX_AGE = 60 * 60 * 24 * 7
+
+# Photos uploaded in the admin (keep this folder on a persistent disk in production)
+MEDIA_URL = '/uploads/'
+MEDIA_ROOT = os.environ.get('MEDIA_ROOT') or BASE_DIR / 'uploads'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
