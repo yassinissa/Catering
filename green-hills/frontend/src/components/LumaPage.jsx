@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AlertCircle, Banknote, Check, Instagram, MessageCircle, Minus, Plus } from 'lucide-react'
 import { useLang } from '../lib/i18n.jsx'
+import { asset } from '../lib/content.jsx'
 import { LUMA } from '../content/luma.js'
 
 const BASE = import.meta.env.BASE_URL
@@ -28,25 +29,24 @@ function FieldError({ name, error }) {
   return error ? <p className="field-error" id={`l-${name}-err`}><AlertCircle size={15} aria-hidden="true" />{error}</p> : null
 }
 
-function BoxCard({ box, qty, setQty, t, L }) {
+function ItemCard({ item, qty, setQty, t, L }) {
   return (
     <article className="luma-box">
-      <div className={`luma-photo${box.photo ? '' : ' is-empty'}`}>
-        <img src={box.photo ? (box.photo.startsWith('/') ? API : '') + box.photo : LOGO} alt={box.photo ? L(box.name) : ''} loading="lazy" />
+      <div className="luma-photo">
+        <img src={asset(item.image)} alt={L(item.name)} loading="lazy" />
       </div>
       <div className="luma-box-body">
-        <h3>{L(box.name)}</h3>
-        <p className="luma-size">{L(box.size)}</p>
-        {L(box.description) && <p>{L(box.description)}</p>}
-        {L(box.allergens) && <p className="luma-allergens"><b>{t.allergens}:</b> {L(box.allergens)}</p>}
+        <h3>{L(item.name)}</h3>
+        {L(item.size) && <p className="luma-size">{L(item.size)}</p>}
+        {L(item.allergens) && <p className="luma-allergens"><b>{t.allergens}:</b> {L(item.allergens)}</p>}
         <div className="luma-box-foot">
-          <strong>{box.price ? `${box.price} ${t.kwd}` : t.noPrice}</strong>
+          <strong>{item.price} {t.kwd}</strong>
           {qty === 0 ? (
-            <button type="button" className="btn btn--dark btn--sm" disabled={!box.price} onClick={() => setQty(1)} aria-label={`${t.add} ${L(box.name)}`}>
+            <button type="button" className="btn btn--dark btn--sm" disabled={!item.ready} title={item.ready ? undefined : t.notReady} onClick={() => setQty(1)} aria-label={`${t.add} ${L(item.name)}`}>
               <Plus size={17} aria-hidden="true" />{t.add}
             </button>
           ) : (
-            <div className="luma-qty" role="group" aria-label={L(box.name)}>
+            <div className="luma-qty" role="group" aria-label={L(item.name)}>
               <button type="button" onClick={() => setQty(qty - 1)} aria-label={t.less}><Minus size={17} aria-hidden="true" /></button>
               <output aria-live="polite">{qty}</output>
               <button type="button" onClick={() => setQty(Math.min(100, qty + 1))} aria-label={t.more}><Plus size={17} aria-hidden="true" /></button>
@@ -70,8 +70,10 @@ function OrderArea({ offer, reload, t, L, lang }) {
   useEffect(() => { doneRef.current?.focus() }, [done])
 
   const set = (name, value) => { setF((p) => ({ ...p, [name]: value })); setErrors((p) => ({ ...p, [name]: undefined })) }
-  const lines = offer.boxes.filter((b) => b.price && cart[b.id] > 0).map((b) => ({ ...b, qty: cart[b.id] }))
+  const lines = offer.items.filter((b) => b.ready && cart[b.id] > 0).map((b) => ({ ...b, qty: cart[b.id] }))
   const count = lines.reduce((n, b) => n + b.qty, 0)
+  const over = (d) => ['cake', 'drink'].find((c) => d[c] !== null && lines.reduce((n, b) => n + (b.category === c ? b.qty : 0), 0) > d[c])
+  const dayNote = (d) => [d.cake <= 10 && t.left(d.cake), d.drink === 0 && t.noDrinks].filter(Boolean).join(', ')
   const area = offer.areas.find((a) => String(a.id) === f.area)
   const day = offer.dates.find((d) => d.date === f.delivery_date)
   const total = lines.reduce((n, b) => n + fils(b.price) * b.qty, 0) + (area ? fils(area.fee) : 0)
@@ -90,7 +92,7 @@ function OrderArea({ offer, reload, t, L, lang }) {
     const e = {}
     if (!count) e.items = t.err.items
     if (!day) e.delivery_date = t.err.delivery_date
-    else if (count > day.left) e.delivery_date = t.err.capacity(day.left)
+    else if (over(day)) e.delivery_date = t.err.capacity(day[over(day)], over(day))
     if (!area) e.area = t.err.area
     if (!f.address.trim()) e.address = t.err.address
     if (f.full_name.trim().length < 2) e.full_name = t.err.full_name
@@ -105,7 +107,7 @@ function OrderArea({ offer, reload, t, L, lang }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...f, area: area.id, phone: `+965${f.phone}`, language: lang, total: kwd(total),
-          items: lines.map((b) => ({ box: b.id, quantity: b.qty })),
+          items: lines.map((b) => ({ item: b.id, quantity: b.qty })),
         }),
       })
       const data = await res.json()
@@ -113,7 +115,7 @@ function OrderArea({ offer, reload, t, L, lang }) {
       if (data.code === 'fields') {
         showErrors(Object.fromEntries(Object.keys(data.errors).map((k) => [k, t.err[k] || t.err.fields])))
         setAlert(t.err.fields)
-      } else if (data.code === 'capacity') setAlert(t.err.capacity(data.left))
+      } else if (data.code === 'capacity') setAlert(t.err.capacity(data.left, data.category))
       else setAlert(t.err[data.code] || t.err.network)
       if (res.status === 409 || data.code === 'items') reload()
     } catch {
@@ -148,12 +150,20 @@ function OrderArea({ offer, reload, t, L, lang }) {
     <form className="wrap" onSubmit={submit} noValidate>
       <h2 id="l-items" tabIndex={-1} className="h-display h2 luma-h2">{t.menu}</h2>
       <FieldError name="items" error={errors.items} />
-      <div className="luma-grid">
-        {offer.boxes.map((b) => (
-          <BoxCard key={b.id} box={b} qty={cart[b.id] || 0} t={t} L={L}
-            setQty={(n) => { setCart((c) => ({ ...c, [b.id]: n })); setErrors((p) => ({ ...p, items: undefined })) }} />
-        ))}
-      </div>
+      {[['cake', t.cakes], ['drink', t.drinks]].map(([category, title]) => {
+        const items = offer.items.filter((b) => b.category === category)
+        return items.length > 0 && (
+          <section key={category} aria-label={title}>
+            <h3 className="luma-sub">{title}</h3>
+            <div className={`luma-grid luma-grid--${category}s`}>
+              {items.map((b) => (
+                <ItemCard key={b.id} item={b} qty={cart[b.id] || 0} t={t} L={L}
+                  setQty={(n) => { setCart((c) => ({ ...c, [b.id]: n })); setErrors((p) => ({ ...p, items: undefined })) }} />
+              ))}
+            </div>
+          </section>
+        )
+      })}
 
       <div className="luma-checkout">
         <div className="form-step">
@@ -162,7 +172,7 @@ function OrderArea({ offer, reload, t, L, lang }) {
             <Field name="delivery_date" label={t.date} error={errors.delivery_date}>
               <select className="select" {...input('delivery_date')}>
                 <option value="">{offer.dates.length ? t.pickDate : t.noDates}</option>
-                {offer.dates.map((d) => <option key={d.date} value={d.date}>{fmtDay(d.date)}{d.left <= 10 ? ` (${t.left(d.left)})` : ''}</option>)}
+                {offer.dates.map((d) => <option key={d.date} value={d.date}>{fmtDay(d.date)}{dayNote(d) && ` (${dayNote(d)})`}</option>)}
               </select>
             </Field>
             <Field name="area" label={t.area} error={errors.area}>
@@ -223,7 +233,7 @@ function OrderArea({ offer, reload, t, L, lang }) {
 export default function LumaPage() {
   const { lang, L, toggle, t: site } = useLang()
   const t = LUMA[lang]
-  const [offer, setOffer] = useState(null)
+  const [offer, setOffer] = useState(() => window.__LUMA_OFFER__ || null) // Django sends the offer with the page
   const [failed, setFailed] = useState(false)
 
   const load = useCallback(() => {
@@ -233,7 +243,7 @@ export default function LumaPage() {
       .then(setOffer)
       .catch(() => setFailed(true))
   }, [])
-  useEffect(load, [load])
+  useEffect(() => { if (!window.__LUMA_OFFER__) load() }, [load])
 
   useEffect(() => {
     if (offer) document.title = `${lang === 'ar' ? 'لوما' : 'Luma'} · ${L(offer.title)}`

@@ -60,7 +60,7 @@ class LumaOfferTests(TestCase):
         )
         self.assertEqual(cakes[0]['image'], 'luma/cake-chocolate.jpg')
         self.assertEqual(set(cakes[0]), {'id', 'category', 'name', 'price', 'image'})  # never costs or margins
-        self.assertEqual(d['texts']['offer.cta']['en'], 'Message Luma on Instagram')
+        self.assertEqual(d['texts']['offer.cta']['en'], 'Pre-order now')
 
     def test_hidden_item_is_left_out(self):
         OfferItem.objects.filter(name_en='Cheese Cake').update(is_active=False)

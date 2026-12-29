@@ -9,13 +9,7 @@ from django.db.models import Sum
 from django.utils import timezone
 
 from bookings.models import _ALPHABET
-
-MAX_PHOTO_MB = 5
-
-
-def validate_photo_size(f):
-    if f.size > MAX_PHOTO_MB * 1024 * 1024:
-        raise ValidationError(f'Photo is too large. Use a file under {MAX_PHOTO_MB} MB.')
+from content.models import OfferItem
 
 
 class Offer(models.Model):
@@ -31,8 +25,11 @@ class Offer(models.Model):
     text_ar = models.TextField('short text (Arabic)', max_length=400, blank=True)
 
     daily_capacity = models.PositiveIntegerField(
-        'boxes per day', null=True, blank=True, validators=[MinValueValidator(1)],
-        help_text='The most boxes the kitchen can prepare for one day. A day closes by itself when it is full.',
+        'cakes per day', null=True, blank=True, validators=[MinValueValidator(1)],
+        help_text='The most whole cakes the kitchen can prepare for one day. When they are gone, cakes close for that day.',
+    )
+    drinks_capacity = models.PositiveIntegerField(
+        'drinks per day', null=True, blank=True, validators=[MinValueValidator(1)], help_text='Optional. Empty = no limit.',
     )
     cutoff_days = models.PositiveSmallIntegerField(
         'order how many days before', null=True, blank=True, validators=[MaxValueValidator(30)],
@@ -65,10 +62,10 @@ class Offer(models.Model):
     def missing(self):
         """What still blocks opening, in plain words."""
         out = []
-        if not any(b.is_ready for b in Box.objects.filter(is_active=True)):
-            out.append('Menu: at least one box with names, sizes, price and allergens, ticked "Show on website"')
+        if not any(i.can_order for i in OfferItem.objects.all()):
+            out.append('Menu: allergens in English and Arabic for at least one cake or drink (Website content → Luma Ramadan offer items)')
         if not self.daily_capacity:
-            out.append('Orders: boxes per day')
+            out.append('Orders: cakes per day')
         if self.cutoff_days is None:
             out.append('Orders: how many days before to order')
         if self.cutoff_time is None:
@@ -95,57 +92,25 @@ class Offer(models.Model):
         return timezone.make_aware(datetime.combine(day - timedelta(days=self.cutoff_days), self.cutoff_time or time(0)))
 
     def open_dates(self):
-        """[(date, boxes left)] for every day that can still be ordered."""
+        """[(date, {'cake': left, 'drink': left or None for no limit})] for every day that can still be ordered."""
         if None in (self.first_date, self.last_date, self.daily_capacity, self.cutoff_days, self.cutoff_time):
             return []
         now = timezone.now()
-        booked = dict(
+        booked = {
+            (day, category): n for day, category, n in
             OrderItem.objects.filter(order__delivery_date__range=(self.first_date, self.last_date))
             .exclude(order__status='cancelled')
-            .values_list('order__delivery_date').annotate(n=Sum('quantity'))
-        )
+            .values_list('order__delivery_date', 'category').annotate(n=Sum('quantity'))
+        }
+        limits = {OfferItem.CAKE: self.daily_capacity, OfferItem.DRINK: self.drinks_capacity}
         out = []
         day = max(self.first_date, timezone.localdate())
         while day <= self.last_date:
-            left = self.daily_capacity - booked.get(day, 0)
-            if left > 0 and now < self.deadline(day):
+            left = {c: None if limit is None else max(0, limit - booked.get((day, c), 0)) for c, limit in limits.items()}
+            if now < self.deadline(day) and any(n != 0 for n in left.values()):
                 out.append((day, left))
             day += timedelta(days=1)
         return out
-
-
-class Box(models.Model):
-    name_en = models.CharField('name (English)', max_length=80)
-    name_ar = models.CharField('name (Arabic)', max_length=80, blank=True)
-    size_en = models.CharField('size (English)', max_length=80, blank=True, help_text='Example: 24 pieces')
-    size_ar = models.CharField('size (Arabic)', max_length=80, blank=True)
-    price = models.DecimalField('price (KWD)', max_digits=7, decimal_places=3, null=True, blank=True, validators=[MinValueValidator(0.001)])
-    photo = models.ImageField(upload_to='luma/', max_length=255, blank=True, validators=[validate_photo_size], help_text='JPG, PNG or WebP under 5 MB.')
-    description_en = models.CharField('what is inside (English)', max_length=300, blank=True)
-    description_ar = models.CharField('what is inside (Arabic)', max_length=300, blank=True)
-    allergens_en = models.CharField('allergens (English)', max_length=200, blank=True, help_text='Example: Nuts, dairy, gluten. Write "None" if there are none.')
-    allergens_ar = models.CharField('allergens (Arabic)', max_length=200, blank=True)
-    is_active = models.BooleanField('show on website', default=False)
-    position = models.PositiveSmallIntegerField('order on page', default=0)
-
-    class Meta:
-        ordering = ['position', 'id']
-        verbose_name = 'box'
-        verbose_name_plural = '2. Menu boxes'
-
-    def __str__(self):
-        return self.name_en
-
-    def missing(self):
-        fields = {
-            'Arabic name': self.name_ar, 'size (English)': self.size_en, 'size (Arabic)': self.size_ar,
-            'price': self.price, 'allergens (English)': self.allergens_en, 'allergens (Arabic)': self.allergens_ar,
-        }
-        return [label for label, value in fields.items() if not value]
-
-    @property
-    def is_ready(self):
-        return not self.missing()
 
 
 class Area(models.Model):
@@ -161,7 +126,7 @@ class Area(models.Model):
     class Meta:
         ordering = ['position', 'name_en']
         verbose_name = 'delivery area'
-        verbose_name_plural = '3. Delivery areas'
+        verbose_name_plural = '2. Delivery areas'
 
     def __str__(self):
         return self.name_en
@@ -195,7 +160,7 @@ class Order(models.Model):
     class Meta:
         ordering = ['-created_at']
         verbose_name = 'order'
-        verbose_name_plural = '4. Orders'
+        verbose_name_plural = '3. Orders'
 
     def __str__(self):
         return f'{self.reference} · {self.full_name}'
@@ -214,7 +179,8 @@ class Order(models.Model):
 
 class OrderItem(models.Model):
     order = models.ForeignKey(Order, related_name='items', on_delete=models.CASCADE)
-    box = models.ForeignKey(Box, null=True, on_delete=models.SET_NULL)
+    item = models.ForeignKey(OfferItem, null=True, on_delete=models.SET_NULL)
+    category = models.CharField(max_length=10, choices=OfferItem.CATEGORIES)
     name = models.CharField(max_length=170)
     unit_price = models.DecimalField(max_digits=7, decimal_places=3)
     quantity = models.PositiveIntegerField()

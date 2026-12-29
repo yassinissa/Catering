@@ -4,7 +4,7 @@ import re
 
 from django.conf import settings
 from django.core.mail import send_mail
-from django.db import transaction
+from django.db import DatabaseError, transaction
 from django.db.models import F
 from django.http import JsonResponse
 from django.templatetags.static import static
@@ -14,9 +14,10 @@ from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_GET, require_POST
 
 from bookings.views import _client_ip, _rate_limited, frontend
+from content.models import OfferItem, file_url
 
 from .forms import OrderForm, clean_items
-from .models import Area, Box, Offer, OrderItem
+from .models import Area, Offer, OrderItem
 
 log = logging.getLogger('bookings')
 
@@ -26,9 +27,7 @@ def _pair(obj, field):
     return {'en': en, 'ar': ar or en}
 
 
-@never_cache
-@require_GET
-def offer(request):
+def _offer_data(request):
     o = Offer.load()
     accepting = o.accepting
     # Signed-in staff see the page as it will look, before customers do
@@ -36,23 +35,29 @@ def offer(request):
     data = {
         'open': accepting, 'preview': preview,
         'title': _pair(o, 'title'), 'text': _pair(o, 'text'), 'whatsapp': o.whatsapp,
-        'window': _pair(o, 'delivery_window'), 'boxes': [], 'areas': [], 'dates': [],
+        'window': _pair(o, 'delivery_window'), 'items': [], 'areas': [], 'dates': [],
     }
     if accepting or preview:
-        data['boxes'] = [
+        data['items'] = [
             {
-                'id': b.id, 'name': _pair(b, 'name'), 'size': _pair(b, 'size'), 'description': _pair(b, 'description'),
-                'allergens': _pair(b, 'allergens'), 'price': None if b.price is None else str(b.price),
-                'photo': b.photo.url if b.photo else '',
+                'id': i.id, 'category': i.category, 'name': _pair(i, 'name'), 'size': _pair(i, 'size'),
+                'allergens': _pair(i, 'allergens'), 'price': f'{i.price:.3f}', 'image': file_url(i.image, i.image_builtin),
+                'ready': i.can_order,
             }
-            for b in Box.objects.filter(is_active=True) if preview or b.is_ready
+            for i in OfferItem.objects.filter(is_active=True) if preview or i.can_order
         ]
         data['areas'] = [
             {'id': a.id, 'name': _pair(a, 'name'), 'fee': str(a.fee)}
             for a in Area.objects.filter(is_active=True, fee__isnull=False)
         ]
-        data['dates'] = [{'date': d.isoformat(), 'left': left} for d, left in o.open_dates()]
-    return JsonResponse(data)
+        data['dates'] = [{'date': d.isoformat(), **left} for d, left in o.open_dates()]
+    return data
+
+
+@never_cache
+@require_GET
+def offer(request):
+    return JsonResponse(_offer_data(request))
 
 
 def _notify(order):
@@ -60,7 +65,7 @@ def _notify(order):
         return
     lines = [
         f'Reference: {order.reference}', f'Delivery: {order.delivery_date:%A %d %B %Y}',
-        f'Boxes: {order.items_display}', f'CASH to collect: {order.total} KWD (delivery {order.delivery_fee})', '',
+        f'Order: {order.items_display}', f'CASH to collect: {order.total} KWD (delivery {order.delivery_fee})', '',
         f'Name: {order.full_name}', f'Phone: {order.phone}', f'Area: {order.area}', f'Address: {order.address}',
         f'Notes: {order.notes or "—"}',
     ]
@@ -101,27 +106,28 @@ def create_order(request):
         form = OrderForm(payload)
         if not form.is_valid():
             return _fail('fields', errors=form.errors)
-        items = clean_items(payload.get('items'), {b.id: b for b in Box.objects.filter(is_active=True) if b.is_ready})
+        items = clean_items(payload.get('items'), {i.id: i for i in OfferItem.objects.all() if i.can_order})
         if items is None:
             return _fail('items')
 
         left = dict(o.open_dates()).get(form.cleaned_data['delivery_date'])
         if left is None:
             return _fail('date', 409)
-        if sum(q for _, q in items) > left:
-            return _fail('capacity', 409, left=left)
+        for category, n in left.items():
+            if n is not None and sum(q for i, q in items if i.category == category) > n:
+                return _fail('capacity', 409, category=category, left=n)
 
         order = form.save(commit=False)
         order.delivery_fee = order.area.fee
-        order.total = order.delivery_fee + sum(b.price * q for b, q in items)
+        order.total = order.delivery_fee + sum(i.price * q for i, q in items)
         # The customer must pay exactly what the page showed
         if payload.get('total') != f'{order.total:.3f}':
             return _fail('price', 409)
         order.ip_address = ip
         order.save()
         OrderItem.objects.bulk_create([
-            OrderItem(order=order, box=b, name=f'{b.name_en} ({b.size_en})', unit_price=b.price, quantity=q)
-            for b, q in items
+            OrderItem(order=order, item=i, category=i.category, name=i.name_en, unit_price=i.price, quantity=q)
+            for i, q in items
         ])
 
     log.info('New Luma order %s', order.reference)
@@ -135,9 +141,13 @@ def page(request):
     response = frontend(request)
     if response.status_code != 200:
         return response
-    o = Offer.load()
-    title = escape(f'Luma · {o.title_en}')
-    text = escape(o.text_en or 'Ramadan boxes from Luma, delivered to your door in Kuwait.')
+    try:
+        data = _offer_data(request)
+    except DatabaseError:  # the page itself then tells the customer it could not load the offer
+        log.exception('Could not load the Luma offer')
+        return response
+    title = escape(f"Luma · {data['title']['en']}")
+    text = escape(data['text']['en'] or 'Whole cakes and iced drinks from Luma, delivered to your door in Kuwait.')
     image = escape(request.build_absolute_uri(static('media/brands/luma.jpg')))
     html = response.content.decode('utf-8')
     for pattern, new in (
@@ -147,5 +157,8 @@ def page(request):
         (r'<meta property="og:description"[^>]*>', f'<meta property="og:description" content="{text}" />'),
     ):
         html = re.sub(pattern, lambda _m, new=new: new, html, count=1, flags=re.S)
+    # The offer travels with the page, so customers never wait for a second request ("<" escaped: admin text cannot close the tag)
+    script = '<script>window.__LUMA_OFFER__=' + json.dumps(data).replace('<', '\\u003c') + '</script>'
+    html = html.replace('</head>', script + '</head>', 1)
     response.content = html.encode('utf-8')
     return response

@@ -1,6 +1,8 @@
 import json
+import tempfile
 from datetime import time, timedelta
 from decimal import Decimal
+from pathlib import Path
 
 from django.contrib.auth.models import User
 from django.core.cache import cache
@@ -8,7 +10,9 @@ from django.core.exceptions import ValidationError
 from django.test import TestCase
 from django.utils import timezone
 
-from .models import Area, Box, Offer, Order
+from content.models import OfferItem
+
+from .models import Area, Offer, Order
 
 
 class LumaTests(TestCase):
@@ -17,10 +21,9 @@ class LumaTests(TestCase):
         self.day = timezone.localdate() + timedelta(days=5)
 
     def fill(self):
-        self.box = Box.objects.create(
-            name_en='Test box', name_ar='صندوق', size_en='12 pieces', size_ar='١٢ قطعة', price=Decimal('7.500'),
-            allergens_en='Nuts', allergens_ar='مكسرات', is_active=True,
-        )
+        OfferItem.objects.filter(name_en__in=['Tiramisu Cake', 'Ice Latte']).update(allergens_en='Milk', allergens_ar='حليب')
+        self.cake = OfferItem.objects.get(name_en='Tiramisu Cake')  # 17.000
+        self.drink = OfferItem.objects.get(name_en='Ice Latte')  # 1.500
         self.area = Area.objects.first()
         self.area.fee = Decimal('1.500')
         self.area.save()
@@ -33,9 +36,9 @@ class LumaTests(TestCase):
 
     def order(self, qty=2, **over):
         data = {
-            'items': [{'box': self.box.id, 'quantity': qty}], 'delivery_date': self.day.isoformat(), 'area': self.area.id,
+            'items': [{'item': self.cake.id, 'quantity': qty}], 'delivery_date': self.day.isoformat(), 'area': self.area.id,
             'address': 'Block 1, Street 5, House 3', 'full_name': 'Test Customer', 'phone': '+96555512345', 'notes': '',
-            'language': 'ar', 'consent': True, 'total': f'{Decimal("7.5") * qty + Decimal("1.5"):.3f}',
+            'language': 'ar', 'consent': True, 'total': f'{Decimal("17") * qty + Decimal("1.5"):.3f}',
         }
         data.update(over)
         return self.client.post('/api/luma/orders/', json.dumps(data), content_type='application/json')
@@ -43,8 +46,7 @@ class LumaTests(TestCase):
     def test_starts_closed_and_hides_drafts(self):
         d = self.client.get('/api/luma/offer/').json()
         self.assertFalse(d['open'])
-        self.assertEqual(d['boxes'], [])
-        self.assertEqual(Box.objects.filter(is_active=True).count(), 0)
+        self.assertEqual(d['items'], [])
 
     def test_cannot_open_while_data_is_missing(self):
         o = Offer.load()
@@ -57,7 +59,7 @@ class LumaTests(TestCase):
         r = self.order()
         self.assertEqual(r.status_code, 201, r.content)
         o = Order.objects.get(reference=r.json()['reference'])
-        self.assertEqual(o.total, Decimal('16.500'))
+        self.assertEqual(o.total, Decimal('35.500'))
         self.assertEqual(o.items.get().quantity, 2)
         self.assertFalse(o.cash_collected)
 
@@ -72,9 +74,34 @@ class LumaTests(TestCase):
         r = self.order(2)
         self.assertEqual((r.json()['code'], r.json()['left']), ('capacity', 1))
         self.assertEqual(self.order(1).status_code, 201)
-        self.assertEqual(self.order(1).json()['code'], 'date')  # day is full
+        self.assertEqual(self.order(1).json()['left'], 0)  # cakes are gone, drinks still open
         Order.objects.update(status='cancelled')
         self.assertEqual(self.order(5).status_code, 201)
+
+    def test_drinks_have_their_own_limit(self):
+        o = self.fill()
+        drinks = lambda n: self.order(items=[{'item': self.drink.id, 'quantity': n}], total=f'{Decimal("1.5") * n + Decimal("1.5"):.3f}')
+        self.assertEqual(drinks(50).status_code, 201)  # no limit by default, and cakes stay free
+        self.assertEqual(o.open_dates()[0][1], {'cake': 5, 'drink': None})
+        o.drinks_capacity = 51
+        o.save()
+        self.assertEqual((drinks(2).json()['category'], drinks(2).json()['left']), ('drink', 1))
+        o.daily_capacity = 1
+        o.save()
+        self.assertEqual(self.order(1).status_code, 201)
+        self.assertEqual(drinks(1).status_code, 201)
+        self.assertNotIn(self.day, dict(o.open_dates()))  # both gone: the day closes
+
+    def test_page_carries_the_offer_safely(self):
+        o = self.fill()
+        o.text_en = '</script><b>'
+        o.save()
+        with tempfile.TemporaryDirectory() as d, self.settings(FRONTEND_DIST=Path(d)):
+            (Path(d) / 'index.html').write_text('<html><head><title>x</title></head><body></body></html>', encoding='utf-8')
+            html = self.client.get('/luma').content.decode()
+        self.assertIn('<title>Luma · Ramadan delivery offer</title>', html)
+        self.assertIn('Tiramisu Cake', html.split('__LUMA_OFFER__')[1])
+        self.assertNotIn('</script><b>', html)
 
     def test_cutoff(self):
         o = self.fill()
@@ -85,9 +112,9 @@ class LumaTests(TestCase):
 
     def test_bad_items(self):
         self.fill()
-        draft = Box.objects.filter(is_active=False).first()
-        for items in ([], None, 'x', [{'box': draft.id, 'quantity': 1}], [{'box': self.box.id, 'quantity': 0}],
-                      [{'box': self.box.id, 'quantity': True}], [{'box': [], 'quantity': 1}]):
+        draft = OfferItem.objects.get(name_en='Cheese Cake')  # no allergens yet
+        for items in ([], None, 'x', [{'item': draft.id, 'quantity': 1}], [{'item': self.cake.id, 'quantity': 0}],
+                      [{'item': self.cake.id, 'quantity': True}], [{'item': [], 'quantity': 1}]):
             cache.clear()
             self.assertEqual(self.order(items=items).json()['code'], 'items', items)
 
@@ -110,12 +137,12 @@ class LumaTests(TestCase):
         self.client.login(username='admin', password='pass12345')
         self.assertTrue(self.client.get('/api/luma/offer/').json()['preview'])
         o = Order.objects.get()
-        for url in ('offer/1/change/', 'box/', f'box/{self.box.id}/change/', 'box/add/', 'area/', 'order/', f'order/{o.id}/change/'):
+        for url in ('offer/1/change/', 'area/', 'order/', f'order/{o.id}/change/'):
             self.assertEqual(self.client.get(f'/admin/luma/{url}').status_code, 200, url)
         self.assertEqual(self.client.get('/admin/luma/offer/').status_code, 302)
         run = lambda a: self.client.post('/admin/luma/order/', {'action': a, '_selected_action': [o.id]})
         self.assertIn("'=1+1", run('export_csv').content.decode())
-        self.assertIn('Test box (12 pieces),2', run('kitchen_list').content.decode())
+        self.assertIn('Tiramisu Cake,2', run('kitchen_list').content.decode())
         run('mark_delivered')
         o.refresh_from_db()
         self.assertEqual((o.status, o.cash_collected), ('delivered', True))

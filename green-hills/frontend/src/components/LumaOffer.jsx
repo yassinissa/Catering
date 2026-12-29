@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { useLang } from '../lib/i18n.jsx'
 import { useContent } from '../lib/content.jsx'
 import Reveal from './Reveal.jsx'
@@ -16,11 +16,10 @@ function formatPrice(price, currency, lang) {
 
 export default function LumaOffer() {
   const { t, L, lang } = useLang()
-  const { offer, brands } = useContent()
+  const { offer } = useContent()
   const o = t.offer
   const cakes = offer.filter((x) => x.category === 'cake')
   const drinks = offer.filter((x) => x.category === 'drink')
-  const instagram = brands.find((b) => b.name.toLowerCase() === 'luma')?.instagram
 
   if (!offer.length) return null // every item hidden in the admin: the section disappears
 
@@ -40,14 +39,12 @@ export default function LumaOffer() {
                 <div><dt>{o.launchLabel}</dt><dd>{o.launch}</dd></div>
               </dl>
             </Reveal>
-            {instagram && (
-              <Reveal delay={0.2}>
-                <a className="btn" href={instagram} target="_blank" rel="noopener noreferrer">
-                  {o.cta}
-                  <ArrowUpRight size={18} aria-hidden="true" />
-                </a>
-              </Reveal>
-            )}
+            <Reveal delay={0.2}>
+              <a className="btn" href="/luma">
+                {o.cta}
+                <ArrowRight size={18} aria-hidden="true" />
+              </a>
+            </Reveal>
           </div>
         </div>
 

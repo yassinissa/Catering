@@ -17,18 +17,18 @@ class OrderForm(forms.ModelForm):
     clean_full_name = BookingForm.clean_full_name
 
 
-def clean_items(raw, boxes):
-    """[{box, quantity}] -> [(Box, quantity)], or None when anything is not valid."""
+def clean_items(raw, menu):
+    """[{item, quantity}] -> [(OfferItem, quantity)], or None when anything is not valid."""
     if not isinstance(raw, list) or not raw:
         return None
     out = {}
     for row in raw:
         if not isinstance(row, dict):
             return None
-        box_id, qty = row.get('box'), row.get('quantity')
-        if type(box_id) is not int or type(qty) is not int or not 1 <= qty <= 100:
+        item_id, qty = row.get('item'), row.get('quantity')
+        if type(item_id) is not int or type(qty) is not int or not 1 <= qty <= 100:
             return None
-        if box_id not in boxes or box_id in out:
+        if item_id not in menu or item_id in out:
             return None
-        out[box_id] = qty
-    return [(boxes[k], q) for k, q in out.items()]
+        out[item_id] = qty
+    return [(menu[k], q) for k, q in out.items()]

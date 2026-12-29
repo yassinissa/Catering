@@ -111,17 +111,17 @@ Until this is set, the admin shows a warning on every upload page. Locally, uplo
 
 ## Luma pre-orders (`/luma`)
 
-Customers pre-order boxes for delivery and pay **cash**. Everything is filled in from `/admin`, no code needed:
+Customers pre-order the cakes and iced drinks for delivery and pay **cash**. Everything is managed in `/admin`:
 
-1. **Offer settings**: boxes per day, cutoff, first and last dates, texts, and the *Accept orders* switch.
+1. **Luma Ramadan offer items** (Content): the one product list, used by the homepage and the order page. Add **allergens** in
+   English and Arabic: an item can only be ordered once they are filled in.
+2. **Offer settings** (Luma): cakes per day, optional drinks limit, cutoff, first and last dates, and the *Accept orders* switch.
    The *Still missing* list shows what is left; orders cannot open until it is empty.
-2. **Menu boxes**: replace the `DRAFT` boxes with the real names, sizes, prices, allergens and photos, then tick *Show on website*.
 3. **Delivery areas**: enter a fee for each area (0 = free). Areas without a fee are hidden from customers.
-4. **Orders**: change status, record cash, and export the orders or a *Kitchen list* (total boxes per day).
+4. **Orders**: change status, record cash, and export the orders or a *Kitchen list* (totals per day).
 
 While orders are closed, customers see "Pre-orders open soon". Staff signed in to the admin see a preview at `/luma`.
-Box photos are stored like the other uploads (Cloudinary on Render). New orders are emailed to `BOOKING_NOTIFY_EMAILS`.
-The cakes and drinks shown on the homepage are a separate list (*Luma Ramadan offer items*).
+New orders are emailed to `BOOKING_NOTIFY_EMAILS`.
 
 ## Going live on Render
 

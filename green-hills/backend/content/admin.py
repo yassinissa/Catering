@@ -274,12 +274,19 @@ class RamadanPackageAdmin(UploadsAdmin):
 
 @admin.register(OfferItem)
 class OfferItemAdmin(UploadsAdmin):
-    list_display = ('preview', 'name_en', 'name_ar', 'category', 'price', 'order', 'is_active')
+    list_display = ('preview', 'name_en', 'name_ar', 'category', 'price', 'order', 'is_active', 'can_preorder')
     list_editable = ('price', 'order', 'is_active')
     list_display_links = ('preview', 'name_en')
     list_filter = ('category',)
     readonly_fields = ('preview_large',)
-    fields = ('category', 'name_en', 'name_ar', 'price', 'preview_large', 'image', 'order', 'is_active')
+    fields = (
+        'category', 'name_en', 'name_ar', 'price', 'size_en', 'size_ar', 'allergens_en', 'allergens_ar',
+        'preview_large', 'image', 'order', 'is_active',
+    )
+
+    @admin.display(description='Can be pre-ordered', boolean=True)
+    def can_preorder(self, obj):
+        return obj.can_order
 
     @admin.display(description='Photo')
     def preview(self, obj):

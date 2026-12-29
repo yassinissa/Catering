@@ -6,7 +6,7 @@ from django.http import HttpResponse, HttpResponseRedirect
 from django.urls import reverse
 from django.utils.html import format_html, format_html_join
 
-from .models import Area, Box, Offer, Order, OrderItem
+from .models import Area, Offer, Order, OrderItem
 
 
 def _csv(filename):
@@ -27,7 +27,7 @@ class OfferAdmin(admin.ModelAdmin):
     readonly_fields = ('checklist', 'payment')
     fieldsets = (
         ('Status', {'fields': ('checklist', 'is_open')}),
-        ('Orders', {'fields': ('daily_capacity', 'cutoff_days', 'cutoff_time', 'first_date', 'last_date')}),
+        ('Orders', {'fields': ('daily_capacity', 'drinks_capacity', 'cutoff_days', 'cutoff_time', 'first_date', 'last_date')}),
         ('Delivery & payment', {'fields': ('delivery_window_en', 'delivery_window_ar', 'payment', 'whatsapp')}),
         ('Page text', {'fields': ('title_en', 'title_ar', 'text_en', 'text_ar')}),
     )
@@ -51,21 +51,6 @@ class OfferAdmin(admin.ModelAdmin):
     @admin.display(description='Payment')
     def payment(self, obj):
         return 'Cash on delivery only'
-
-
-@admin.register(Box)
-class BoxAdmin(admin.ModelAdmin):
-    list_display = ('name_en', 'name_ar', 'size_en', 'price', 'is_active', 'position', 'still_missing')
-    list_editable = ('price', 'is_active', 'position')
-    fieldsets = (
-        (None, {'fields': ('is_active', 'position', 'price', 'photo')}),
-        ('English', {'fields': ('name_en', 'size_en', 'description_en', 'allergens_en')}),
-        ('Arabic', {'fields': ('name_ar', 'size_ar', 'description_ar', 'allergens_ar')}),
-    )
-
-    @admin.display(description='Still missing')
-    def still_missing(self, obj):
-        return ', '.join(obj.missing() + ([] if obj.photo else ['photo (optional)'])) or 'Complete'
 
 
 @admin.register(Area)
@@ -107,7 +92,7 @@ class OrderAdmin(admin.ModelAdmin):
     def get_queryset(self, request):
         return super().get_queryset(request).select_related('area').prefetch_related('items')
 
-    @admin.display(description='Boxes')
+    @admin.display(description='Items')
     def items_display(self, obj):
         return obj.items_display
 
@@ -133,14 +118,14 @@ class OrderAdmin(admin.ModelAdmin):
     @admin.action(description='Mark as cancelled')
     def mark_cancelled(self, request, qs): self._set(request, qs, status='cancelled')
 
-    @admin.action(description='Kitchen list: total boxes per day (CSV)')
+    @admin.action(description='Kitchen list: totals per day (CSV)')
     def kitchen_list(self, request, qs):
         totals = Counter()
         for o in qs.exclude(status='cancelled'):
             for i in o.items.all():
                 totals[o.delivery_date, i.name] += i.quantity
         resp, w = _csv('luma-kitchen-list.csv')
-        w.writerow(['Delivery date', 'Box', 'Quantity'])
+        w.writerow(['Delivery date', 'Item', 'Quantity'])
         for (day, name), n in sorted(totals.items()):
             w.writerow([day, _safe(name), n])
         return resp
@@ -148,7 +133,7 @@ class OrderAdmin(admin.ModelAdmin):
     @admin.action(description='Export selected to Excel (CSV)')
     def export_csv(self, request, qs):
         resp, w = _csv('luma-orders.csv')
-        w.writerow(['Reference', 'Status', 'Delivery date', 'Boxes', 'Total KWD', 'Delivery fee', 'Cash collected',
+        w.writerow(['Reference', 'Status', 'Delivery date', 'Items', 'Total KWD', 'Delivery fee', 'Cash collected',
                     'Name', 'Phone', 'Area', 'Address', 'Notes', 'Team notes'])
         for o in qs:
             w.writerow([o.reference, o.get_status_display(), o.delivery_date, _safe(o.items_display), o.total, o.delivery_fee,

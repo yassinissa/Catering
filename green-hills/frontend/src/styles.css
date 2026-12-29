@@ -1766,14 +1766,15 @@ input[type='date']::-webkit-date-and-time-value, input[type='time']::-webkit-dat
 .luma-box { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--line-light); border-radius: var(--radius-lg); overflow: hidden; }
 .luma-photo { aspect-ratio: 4 / 3; background: #fff; }
 .luma-photo img { width: 100%; height: 100%; object-fit: cover; }
-.luma-photo.is-empty { display: grid; place-items: center; border-bottom: 1px solid var(--line-light); }
-.luma-photo.is-empty img { width: 110px; height: 110px; opacity: 0.35; }
 .luma-box-body { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 20px; font-size: 15.5px; color: var(--ink-2); }
 .luma-box h3 { font-size: 20px; font-weight: 600; line-height: 1.3; color: var(--ink); }
 .luma-size { font-weight: 500; }
 .luma-allergens { font-size: 14px; }
 .luma-box-foot { margin-top: auto; padding-top: 12px; min-height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--ink); }
-.luma-box-foot strong { font-size: 18px; font-variant-numeric: tabular-nums; }
+.luma-box-foot svg { flex-shrink: 0; }
+.luma-grid--drinks .luma-box-foot strong { font-size: 16px; }
+.luma-grid--drinks .luma-box-foot .btn { padding-inline: 14px; }
+.luma-box-foot strong { font-size: 18px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .luma-box-foot .btn[disabled] { cursor: not-allowed; }
 .luma-qty { display: flex; align-items: center; border-radius: 999px; background: var(--ink); color: var(--paper); }
 .luma-qty button { width: 44px; height: 44px; border: 0; background: none; display: grid; place-items: center; cursor: pointer; }
@@ -1792,10 +1793,11 @@ input[type='date']::-webkit-date-and-time-value, input[type='time']::-webkit-dat
 .luma-done { max-width: 640px; margin-inline: auto; }
 .luma-done .done { outline: none; }
 
-.luma-promo { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 22px; margin-top: 18px; padding: 20px 22px; border-radius: var(--radius-lg); border: 1px solid rgba(201, 163, 91, 0.5); text-decoration: none; transition: background-color 0.25s; }
-.luma-promo:hover { background: rgba(201, 163, 91, 0.1); }
-.luma-promo img { width: 64px; height: 64px; border-radius: 12px; }
-.luma-promo b { display: block; font-size: 20px; line-height: 1.3; }
-.luma-promo span span { color: var(--on-dark-2); }
-.luma-promo svg { margin-inline-start: auto; color: var(--brass); }
-[dir='rtl'] .luma-promo svg { transform: scaleX(-1); }
+.luma-sub { margin: 40px 0 0; font-size: 22px; font-weight: 600; }
+.luma-grid--drinks { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+.luma-grid--drinks .luma-photo { aspect-ratio: 1; }
+@media (max-width: 520px) {
+  .luma-grid--drinks .luma-box { flex-direction: row; }
+  .luma-grid--drinks .luma-photo { flex: 0 0 34%; aspect-ratio: auto; }
+  .luma-grid--drinks .luma-box-body { padding: 14px 16px; }
+}

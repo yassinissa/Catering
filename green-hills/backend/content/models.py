@@ -307,6 +307,13 @@ class OfferItem(Ordered):
     name_en = models.CharField('name (English)', max_length=60)
     name_ar = models.CharField('name (Arabic)', max_length=60)
     price = models.DecimalField('price (KD)', max_digits=6, decimal_places=3, validators=[MinValueValidator(0)])
+    size_en = models.CharField('size (English)', max_length=80, blank=True, help_text='Optional. Example: serves 8 to 10')
+    size_ar = models.CharField('size (Arabic)', max_length=80, blank=True)
+    allergens_en = models.CharField(
+        'allergens (English)', max_length=200, blank=True,
+        help_text='Needed before customers can pre-order it. Example: Milk, eggs, gluten, nuts. Write "None" if there are none.',
+    )
+    allergens_ar = models.CharField('allergens (Arabic)', max_length=200, blank=True)
     image = image_field('offer', 'Cakes: landscape, about 1400px wide. Drinks: portrait, about 600px wide.')
     image_builtin = builtin_field()
 
@@ -316,6 +323,10 @@ class OfferItem(Ordered):
 
     def __str__(self):
         return self.name_en
+
+    @property
+    def can_order(self):
+        return bool(self.is_active and self.price and self.allergens_en and self.allergens_ar)
 
     def clean(self):
         if not self.image and not self.image_builtin:
