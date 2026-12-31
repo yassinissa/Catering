@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react'
+import { useId, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, ChevronDown } from 'lucide-react'
 import { useLang } from '../lib/i18n.jsx'
@@ -10,7 +10,6 @@ import FullMenu from './FullMenu.jsx'
 import Reveal from './Reveal.jsx'
 
 const EASE = [0.16, 1, 0.3, 1]
-const GROUPS = ['live', 'wnr']
 
 function Package({ p, open, onToggle }) {
   const { t, L, lang } = useLang()
@@ -82,7 +81,7 @@ function Package({ p, open, onToggle }) {
                   onClick={() => requestBooking({
                     package: { id: p.id, name: p.name },
                     cuisine: p.cuisine,
-                    service: p.group === 'live' ? 'live' : undefined,
+                    service: 'live',
                   })}
                 >
                   {m.cta}
@@ -98,28 +97,12 @@ function Package({ p, open, onToggle }) {
 }
 
 export default function Menus() {
-  const { t, isRTL } = useLang()
+  const { t } = useLang()
   const { packages, hasFullMenu } = useContent()
   const m = t.menus
-  const groups = GROUPS.filter((g) => packages.some((p) => p.group === g) || (g === 'wnr' && hasFullMenu))
-  const [chosen, setChosen] = useState('live')
   const [openId, setOpenId] = useState(null)
-  const tabs = useRef([])
-  const uid = useId()
 
-  if (!groups.length) return null // everything hidden in the admin: the section disappears
-
-  const group = groups.includes(chosen) ? chosen : groups[0]
-  const list = packages.filter((p) => p.group === group)
-
-  const onKeyDown = (e, i) => {
-    const step = { [isRTL ? 'ArrowLeft' : 'ArrowRight']: 1, [isRTL ? 'ArrowRight' : 'ArrowLeft']: -1 }[e.key]
-    if (!step) return
-    e.preventDefault()
-    const n = (i + step + groups.length) % groups.length
-    setChosen(groups[n])
-    tabs.current[n]?.focus()
-  }
+  if (!packages.length && !hasFullMenu) return null // everything hidden in the admin: the section disappears
 
   return (
     <section id="menus" className="section menus" aria-labelledby="menus-title">
@@ -132,38 +115,14 @@ export default function Menus() {
           <Reveal delay={0.1}><p className="lead">{m.lead}</p></Reveal>
         </div>
 
-        <div className="cuisine-tabs" role="tablist" aria-label={m.eyebrow}>
-          {groups.map((g, i) => (
-            <button
-              key={g}
-              ref={(el) => { tabs.current[i] = el }}
-              type="button"
-              role="tab"
-              id={`${uid}-tab-${g}`}
-              aria-selected={g === group}
-              aria-controls={`${uid}-panel`}
-              tabIndex={g === group ? 0 : -1}
-              className="cuisine-tab"
-              onClick={() => setChosen(g)}
-              onKeyDown={(e) => onKeyDown(e, i)}
-            >
-              {g === group && <motion.span layoutId="menus-pill" className="tab-pill" transition={{ duration: 0.45, ease: EASE }} />}
-              {m[g]}
-            </button>
-          ))}
-        </div>
-
-        <div role="tabpanel" id={`${uid}-panel`} aria-labelledby={`${uid}-tab-${group}`}>
-          <p className="menus-note">{m[`${group}Note`]}</p>
-          {list.length > 0 && (
-            <ul className="packages">
-              {list.map((p) => (
-                <Package key={p.id} p={p} open={openId === p.id} onToggle={() => setOpenId(openId === p.id ? null : p.id)} />
-              ))}
-            </ul>
-          )}
-          {group === 'wnr' && hasFullMenu && <FullMenu />}
-        </div>
+        {packages.length > 0 && (
+          <ul className="packages">
+            {packages.map((p) => (
+              <Package key={p.id} p={p} open={openId === p.id} onToggle={() => setOpenId(openId === p.id ? null : p.id)} />
+            ))}
+          </ul>
+        )}
+        {hasFullMenu && <FullMenu />}
       </div>
     </section>
   )

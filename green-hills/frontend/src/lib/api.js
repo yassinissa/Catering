@@ -11,7 +11,7 @@ export async function fetchContent() {
   }
 }
 
-/** The full Wok n Roll menu. Returns null when the server can't be reached. */
+/** The full Japanese & Chinese menu. Returns null when the server can't be reached. */
 export async function fetchMenu() {
   try {
     const res = await fetch(`${API_BASE}/api/menu/`, { headers: { Accept: 'application/json' } })

@@ -4,7 +4,7 @@ import { fetchMenu } from '../lib/api.js'
 import { asset } from '../lib/content.jsx'
 import { formatPrice } from '../lib/price.js'
 
-/** Every Wok n Roll dish. Fetched when the visitor opens it, so the long list never slows the page down. */
+/** Every Japanese & Chinese dish. Fetched when the visitor opens it, so the long list never slows the page down. */
 export default function FullMenu() {
   const { t, L, lang } = useLang()
   const m = t.menus
