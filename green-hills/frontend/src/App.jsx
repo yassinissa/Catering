@@ -8,6 +8,7 @@ import Marquee from './components/Marquee.jsx'
 import About from './components/About.jsx'
 import Cuisines from './components/Cuisines.jsx'
 import Services from './components/Services.jsx'
+import Menus from './components/Menus.jsx'
 import Events from './components/Events.jsx'
 import Ramadan from './components/Ramadan.jsx'
 import LumaOffer from './components/LumaOffer.jsx'
@@ -31,6 +32,7 @@ function Page() {
         <About />
         <Cuisines />
         <Services />
+        <Menus />
         <Events />
         <Ramadan />
         <LumaOffer />

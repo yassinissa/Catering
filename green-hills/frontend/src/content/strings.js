@@ -2,7 +2,7 @@
  * Headings and paragraphs can be changed in the admin (/admin → Page texts); the booking form's labels live only here. */
 export const STRINGS = {
   en: {
-    nav: { about: 'About', cuisines: 'Cuisines', services: 'Services', events: 'Events', ramadan: 'Ramadan', locations: 'Our brands', book: 'Book your event', menu: 'Menu', close: 'Close' },
+    nav: { about: 'About', cuisines: 'Cuisines', services: 'Services', menus: 'Menus', events: 'Events', ramadan: 'Ramadan', locations: 'Our brands', book: 'Book your event', menu: 'Menu', close: 'Close' },
     lang: 'العربية',
     langLabel: 'Switch to Arabic',
     hero: {
@@ -38,6 +38,30 @@ export const STRINGS = {
     services: {
       eyebrow: 'What we do',
       title: 'How we *serve it*',
+    },
+    menus: {
+      eyebrow: 'Menus & packages',
+      title: 'Pick a station, *or a whole sushi spread.*',
+      lead: 'Every package lists exactly what we bring for 20 guests. Tell us your number and we adjust the quantities.',
+      live: 'Live BBQ & stations',
+      wnr: 'Wok n Roll',
+      liveNote: 'Starting prices per guest.',
+      wnrNote: 'Japanese and Chinese catering by our own restaurant, Wok n Roll.',
+      from: 'from',
+      perGuest: 'per guest',
+      onRequest: 'Price on request',
+      equipment: 'We bring',
+      cta: 'Book this menu',
+      fullTitle: 'The full Wok n Roll menu',
+      fullLead: 'Build your own spread from every dish we cater, from soups and maki to teppanyaki and dessert.',
+      fullOpen: 'See every dish',
+      currency: 'KD',
+      quantities: (n) => `Quantities shown are for ${n} guests.`,
+      minimum: (n) => `Minimum ${n} guests.`,
+      loading: 'Loading…',
+      loadError: 'We couldn’t load the menu. Check your connection and try again.',
+      search: 'Search dishes',
+      noResults: 'No dish matches your search.',
     },
     events: {
       eyebrow: 'Every occasion',
@@ -108,6 +132,8 @@ export const STRINGS = {
         service: 'Service style',
         cuisines: 'Cuisines',
         cuisinesHint: 'Choose one or more.',
+        package: 'Chosen menu',
+        removePackage: 'Remove',
         budget: 'Budget per guest',
         venueType: 'Venue',
         setting: 'Indoor or outdoor?',
@@ -160,7 +186,7 @@ export const STRINGS = {
   },
 
   ar: {
-    nav: { about: 'من نحن', cuisines: 'المطابخ', services: 'خدماتنا', events: 'المناسبات', ramadan: 'رمضان', locations: 'مطاعمنا', book: 'احجز مناسبتك', menu: 'القائمة', close: 'إغلاق' },
+    nav: { about: 'من نحن', cuisines: 'المطابخ', services: 'خدماتنا', menus: 'القوائم', events: 'المناسبات', ramadan: 'رمضان', locations: 'مطاعمنا', book: 'احجز مناسبتك', menu: 'القائمة', close: 'إغلاق' },
     lang: 'English',
     langLabel: 'التبديل إلى الإنجليزية',
     hero: {
@@ -196,6 +222,30 @@ export const STRINGS = {
     services: {
       eyebrow: 'ماذا نقدّم',
       title: 'أساليب *التقديم*',
+    },
+    menus: {
+      eyebrow: 'القوائم والباقات',
+      title: 'اختر محطة حية، *أو مائدة سوشي كاملة.*',
+      lead: 'كل باقة توضّح بالضبط ما نحضره لعشرين ضيفًا. أخبرنا بعدد ضيوفك ونعدّل الكميات.',
+      live: 'الشواء والمحطات الحية',
+      wnr: 'ووك أند رول',
+      liveNote: 'الأسعار تبدأ من المبلغ المذكور للضيف.',
+      wnrNote: 'تموين ياباني وصيني من مطعمنا ووك أند رول.',
+      from: 'من',
+      perGuest: 'للضيف',
+      onRequest: 'السعر عند الطلب',
+      equipment: 'نحضر معنا',
+      cta: 'احجز هذه القائمة',
+      fullTitle: 'قائمة ووك أند رول الكاملة',
+      fullLead: 'كوّن مائدتك من كل الأطباق التي نقدّمها، من الشوربات والماكي إلى التيبانياكي والحلويات.',
+      fullOpen: 'تصفّح كل الأطباق',
+      currency: 'د.ك',
+      quantities: (n) => `الكميات المذكورة تكفي ${n} ضيفًا.`,
+      minimum: (n) => `الحد الأدنى ${n} ضيفًا.`,
+      loading: 'جارٍ التحميل…',
+      loadError: 'تعذّر تحميل القائمة. تحقق من الاتصال وحاول مرة أخرى.',
+      search: 'ابحث عن طبق',
+      noResults: 'لا يوجد طبق يطابق بحثك.',
     },
     events: {
       eyebrow: 'لكل مناسبة',
@@ -266,6 +316,8 @@ export const STRINGS = {
         service: 'أسلوب التقديم',
         cuisines: 'المطابخ',
         cuisinesHint: 'اختر واحدًا أو أكثر.',
+        package: 'القائمة المختارة',
+        removePackage: 'إزالة',
         budget: 'الميزانية للضيف',
         venueType: 'المكان',
         setting: 'داخلي أم خارجي؟',

@@ -11,6 +11,16 @@ export async function fetchContent() {
   }
 }
 
+/** The full Wok n Roll menu. Returns null when the server can't be reached. */
+export async function fetchMenu() {
+  try {
+    const res = await fetch(`${API_BASE}/api/menu/`, { headers: { Accept: 'application/json' } })
+    return res.ok ? await res.json() : null
+  } catch {
+    return null
+  }
+}
+
 /** Sends a booking to Django. Returns { reference } or throws an Error with optional fieldErrors. */
 export async function submitBooking(payload) {
   if (DEMO) {

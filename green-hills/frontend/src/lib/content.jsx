@@ -31,6 +31,8 @@ const FALLBACK = {
   services: SITE.SERVICES,
   events: SITE.EVENTS,
   ramadan: SITE.RAMADAN,
+  packages: [], // the menus live only in the admin; without a server the section stays hidden
+  hasFullMenu: false,
   offer: SITE.OFFER,
   brands: SITE.BRANDS,
 }
@@ -50,6 +52,10 @@ function fromServer(d) {
     services: d.services.map((s) => ({ ...s, image: asset(s.image) })),
     events: d.events,
     ramadan: d.ramadan.map((p) => ({ ...p, image: asset(p.image) })),
+    packages: d.packages.map((p) => ({
+      ...p, image: asset(p.image), photos: p.photos.map((x) => ({ ...x, image: asset(x.image) })),
+    })),
+    hasFullMenu: d.hasFullMenu,
     offer: d.offer.map((x) => ({ ...x, image: asset(x.image) })),
     brands: d.brands.map((b) => ({ ...b, logo: asset(b.logo) })),
   }

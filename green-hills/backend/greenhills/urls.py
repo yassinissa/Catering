@@ -11,6 +11,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/bookings/', views.create_booking, name='create-booking'),
     path('api/content/', content_views.content, name='content'),
+    path('api/menu/', content_views.menu, name='menu'),
     path('api/luma/offer/', luma_views.offer, name='luma-offer'),
     path('api/luma/orders/', luma_views.create_order, name='luma-order'),
     path('api/health/', views.health, name='health'),

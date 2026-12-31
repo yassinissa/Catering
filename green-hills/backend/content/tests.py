@@ -4,6 +4,7 @@ import tempfile
 from datetime import timedelta
 from unittest import mock
 
+from django.conf import settings
 from django.contrib.auth.models import User
 from django.core.cache import cache
 from django.core.files.uploadedfile import SimpleUploadedFile
@@ -13,7 +14,7 @@ from django.utils import timezone
 from bookings.models import Booking
 from bookings.tests import payload
 
-from .models import Cuisine, OfferItem, Reel, SiteText, SocialLink
+from .models import Cuisine, MenuDish, MenuPackage, OfferItem, Reel, SiteText, SocialLink
 from .storage import CloudinaryStorage
 
 MEDIA = tempfile.mkdtemp()
@@ -74,6 +75,76 @@ class LumaOfferTests(TestCase):
         self.assertEqual(keys[keys.index('offer.drinksTitle') + 1], 'reels.eyebrow')
 
 
+class MenuTests(TestCase):
+    """The packages and dishes copied from the two spreadsheets."""
+
+    def test_packages_are_seeded(self):
+        packages = self.client.get('/api/content/').json()['packages']
+        self.assertEqual(
+            [(p['group'], p['name']['en'], p['price']) for p in packages],
+            [
+                ('live', 'Live BBQ Station', '10.000'), ('live', 'Live Classic BBQ Station', '15.000'),
+                ('live', 'Live Signature BBQ Station', '17.000'), ('live', 'Live Premium BBQ Station', '20.000'),
+                ('live', 'Burger Station', '12.000'), ('live', 'Fryer Station', '5.000'), ('live', 'Mezze Station', '5.000'),
+                ('wnr', 'Wok n Roll 15 KD menu', '15.000'), ('wnr', 'Wok n Roll 20 KD menu', '20.000'),
+                ('wnr', 'Wok n Roll 25 KD menu', '25.000'), ('wnr', 'Wok n Roll 30 KD menu', '30.000'),
+            ],
+        )
+        for p in packages:
+            for s in p['sections']:  # a missing line in one language would shift the other
+                self.assertEqual(len(s['items']['en']), len(s['items']['ar']), (p['name']['en'], s['title']['en']))
+
+    def test_full_menu(self):
+        self.assertTrue(self.client.get('/api/content/').json()['hasFullMenu'])
+        categories = self.client.get('/api/menu/').json()['categories']
+        self.assertEqual(len(categories), 18)
+        dishes = [d for c in categories for d in c['dishes']]
+        self.assertEqual(len(dishes), 366)  # 371 dishes, 5 old ones hidden
+        self.assertTrue(all(d['name']['en'] and d['name']['ar'] for d in dishes))
+        self.assertFalse([d for d in dishes if d['name']['en'].startswith('Old ')])
+        self.assertIsNone(next(d for d in dishes if d['name']['en'] == 'Chowmein')['price'])  # never "0.000 KD"
+
+    def test_dish_photos(self):
+        dishes = [d for c in self.client.get('/api/menu/').json()['categories'] for d in c['dishes']]
+        photos = {d['name']['en']: d['image'] for d in dishes if d['image']}
+        self.assertEqual(len(photos), 16)
+        for path in photos.values():
+            self.assertTrue((settings.BASE_DIR.parent / 'frontend' / 'public' / 'media' / path).is_file(), path)
+        packages = {p['name']['en']: p['photos'] for p in self.client.get('/api/content/').json()['packages']}
+        self.assertEqual(len(packages['Wok n Roll 15 KD menu']), 15)
+        self.assertEqual(packages['Wok n Roll 15 KD menu'][0]['image'], 'dishes/salmon-jalapeno.jpg')
+        self.assertEqual(packages['Live BBQ Station'], [])
+
+    def test_hidden_menus_are_left_out(self):
+        MenuPackage.objects.filter(group='live').update(is_active=False)
+        MenuDish.objects.update(is_active=False)
+        d = self.client.get('/api/content/').json()
+        self.assertEqual({p['group'] for p in d['packages']}, {'wnr'})
+        self.assertFalse(d['hasFullMenu'])
+        self.assertEqual(self.client.get('/api/menu/').json(), {'categories': []})
+
+    def test_booking_keeps_the_chosen_package(self):
+        cache.clear()
+        p = MenuPackage.objects.get(name_en='Burger Station')
+
+        def book(package):
+            r = self.client.post('/api/bookings/', data=json.dumps(payload(package=package)), content_type='application/json')
+            self.assertEqual(r.status_code, 201, r.content)
+            return Booking.objects.get(reference=r.json()['reference']).menu_package
+
+        self.assertEqual(book(p.pk), 'Burger Station (12.000 KD per guest)')
+        self.assertEqual(book(None), '')
+        self.assertEqual(book('<b>x'), '')
+        p.is_active = False
+        p.save()
+        self.assertEqual(book(p.pk), '')  # hidden while the customer was filling in the form
+
+    def test_menu_texts_sit_after_the_services_texts(self):
+        keys = list(SiteText.objects.values_list('key', flat=True))
+        self.assertEqual(keys[keys.index('services.title') + 1], 'menus.eyebrow')
+        self.assertEqual(keys[keys.index('menus.currency') + 1], 'events.eyebrow')
+
+
 class ContentApiTests(TestCase):
     def test_hidden_items_are_left_out(self):
         Cuisine.objects.filter(slug='japanese').update(is_active=False)
@@ -121,6 +192,8 @@ class AdminTests(TestCase):
             '/admin/content/cuisine/', '/admin/content/cuisine/add/', '/admin/content/service/', '/admin/content/eventtype/',
             '/admin/content/ramadanpackage/', '/admin/content/offeritem/', '/admin/content/offeritem/add/',
             f'/admin/content/offeritem/{OfferItem.objects.first().pk}/change/',
+            '/admin/content/menupackage/', '/admin/content/menupackage/add/', '/admin/content/menucategory/', '/admin/content/menudish/',
+            f'/admin/content/menupackage/{MenuPackage.objects.first().pk}/change/', f'/admin/content/menudish/{MenuDish.objects.first().pk}/change/',
             '/admin/content/brand/', '/admin/content/sociallink/add/',
             f'/admin/content/cuisine/{Cuisine.objects.first().pk}/change/', f'/admin/content/reel/{Reel.objects.first().pk}/change/',
         ]:

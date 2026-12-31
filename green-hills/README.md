@@ -71,6 +71,8 @@ No rebuild is needed.
 | **Page texts** | every heading and paragraph in English and Arabic. Filter by section on the right. Put `*stars*` around words in a title to make them green italic. Select texts → *Restore the original text* to undo |
 | **Videos** | upload/replace reels, captions, order, hide; pick which three play in the top banner |
 | **Cuisines** | add new cuisines, change photo, tagline and sample menu dishes |
+| **Menu packages** | the live BBQ stations and Wok n Roll set menus: names, price per guest, photo, what is included (one item per line, English and Arabic) |
+| **Wok n Roll dishes / menu categories** | the full Wok n Roll menu: price, photo, hide or add dishes. An empty price is simply not shown |
 | **Service styles / Event types** | change names, descriptions, photos, order, hide (these can't be added: their ids are saved with bookings) |
 | **Ramadan packages** | add / edit / hide, with photos |
 | **Luma Ramadan offer items** | the cakes and iced drinks: names, prices, photos, order. Hide all of them and the whole section disappears. Its headings and dates are under **Page texts → Luma Ramadan offer** |

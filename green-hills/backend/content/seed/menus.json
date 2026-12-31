@@ -1,0 +1,2301 @@
+{
+ "packages": [
+  {
+   "group": "live",
+   "price": "10.000",
+   "serves": 20,
+   "min_guests": 20,
+   "cuisine": "lebanese",
+   "en": "Live BBQ Station",
+   "ar": "محطة الشواء الحية",
+   "text_en": "Our BBQ selection, grilled in front of your guests.",
+   "text_ar": "تشكيلة المشاوي، تُشوى أمام ضيوفك.",
+   "equipment_en": "Cooler fridge, charcoal grill and skewers",
+   "equipment_ar": "ثلاجة تبريد، شواية فحم وأسياخ",
+   "sections": [
+    {
+     "en": "Classic grill",
+     "ar": "المشاوي الكلاسيكية",
+     "items_en": "3 kg shish tawouk\n3 kg Lebanese kebab\n3 kg tikka\n20 pieces arayes\nGrilled vegetables: 1 kg tomato, 1 kg onion, ½ kg green pepper\n1 kg garlic sauce\n1 kg tahini\n½ kg pickles\n15 packets Lebanese bread",
+     "items_ar": "٣ كغ شيش طاووق\n٣ كغ كباب لبناني\n٣ كغ تكا\n٢٠ قطعة عرايس\nخضار مشوية: ١ كغ طماطم، ١ كغ بصل، ½ كغ فلفل أخضر\n١ كغ صلصة ثوم\n١ كغ طحينة\n½ كغ مخلل\n١٥ ربطة خبز لبناني"
+    }
+   ]
+  },
+  {
+   "group": "live",
+   "price": "15.000",
+   "serves": 20,
+   "min_guests": 20,
+   "cuisine": "lebanese",
+   "en": "Live Classic BBQ Station",
+   "ar": "محطة الشواء الكلاسيكية",
+   "text_en": "Classic BBQ with mezze.",
+   "text_ar": "مشاوي كلاسيكية مع المازة.",
+   "equipment_en": "Cooler fridge, charcoal grill, skewers, salad and appetizer bowls",
+   "equipment_ar": "ثلاجة تبريد، شواية فحم، أسياخ، وأوعية للسلطات والمقبلات",
+   "sections": [
+    {
+     "en": "Classic grill",
+     "ar": "المشاوي الكلاسيكية",
+     "items_en": "3 kg shish tawouk\n3 kg Lebanese kebab\n3 kg tikka\n20 pieces arayes\nGrilled vegetables: 1 kg tomato, 1 kg onion, ½ kg green pepper\n1 kg garlic sauce\n1 kg tahini\n½ kg pickles\n15 packets Lebanese bread",
+     "items_ar": "٣ كغ شيش طاووق\n٣ كغ كباب لبناني\n٣ كغ تكا\n٢٠ قطعة عرايس\nخضار مشوية: ١ كغ طماطم، ١ كغ بصل، ½ كغ فلفل أخضر\n١ كغ صلصة ثوم\n١ كغ طحينة\n½ كغ مخلل\n١٥ ربطة خبز لبناني"
+    },
+    {
+     "en": "Classic mezze",
+     "ar": "المازة الكلاسيكية",
+     "items_en": "1½ kg hummus\n1½ kg moutabal\n8 orders fattoush",
+     "items_ar": "١½ كغ حمص\n١½ كغ متبل\n٨ أطباق فتوش"
+    }
+   ]
+  },
+  {
+   "group": "live",
+   "price": "17.000",
+   "serves": 20,
+   "min_guests": 20,
+   "cuisine": "lebanese",
+   "en": "Live Signature BBQ Station",
+   "ar": "محطة الشواء المميزة",
+   "text_en": "Lamb chops, grilled chicken and a wider mezze table.",
+   "text_ar": "ريش غنم ودجاج مشوي ومائدة مازة أوسع.",
+   "equipment_en": "Cooler fridge, charcoal grill, skewers, salad and appetizer bowls",
+   "equipment_ar": "ثلاجة تبريد، شواية فحم، أسياخ، وأوعية للسلطات والمقبلات",
+   "sections": [
+    {
+     "en": "Signature grill",
+     "ar": "المشاوي المميزة",
+     "items_en": "2 kg shish tawouk\n2 kg lamb kebab\n2 kg tikka\n20 pieces arayes\n10 orders lamb chops\n5 orders grilled chicken\nGrilled vegetables: 1 kg tomato, 1 kg onion, ½ kg green pepper\n1 kg garlic sauce\n1 kg tahini\n½ kg pickles\n15 packets Lebanese bread",
+     "items_ar": "٢ كغ شيش طاووق\n٢ كغ كباب غنم\n٢ كغ تكا\n٢٠ قطعة عرايس\n١٠ أطباق ريش غنم\n٥ أطباق دجاج مشوي\nخضار مشوية: ١ كغ طماطم، ١ كغ بصل، ½ كغ فلفل أخضر\n١ كغ صلصة ثوم\n١ كغ طحينة\n½ كغ مخلل\n١٥ ربطة خبز لبناني"
+    },
+    {
+     "en": "Signature mezze",
+     "ar": "المازة المميزة",
+     "items_en": "1½ kg hummus\n1½ kg moutabal\n8 orders fattoush\n8 orders tabbouleh\n10 orders vine leaves",
+     "items_ar": "١½ كغ حمص\n١½ كغ متبل\n٨ أطباق فتوش\n٨ أطباق تبولة\n١٠ أطباق ورق عنب"
+    }
+   ]
+  },
+  {
+   "group": "live",
+   "price": "20.000",
+   "serves": 20,
+   "min_guests": 20,
+   "cuisine": "lebanese",
+   "en": "Live Premium BBQ Station",
+   "ar": "محطة الشواء الفاخرة",
+   "text_en": "Lamb chops and grilled jumbo shrimp, with our fullest mezze table.",
+   "text_ar": "ريش غنم وروبيان جامبو مشوي، مع أكبر مائدة مازة لدينا.",
+   "equipment_en": "Cooler fridge, charcoal grill, skewers, salad and appetizer bowls",
+   "equipment_ar": "ثلاجة تبريد، شواية فحم، أسياخ، وأوعية للسلطات والمقبلات",
+   "sections": [
+    {
+     "en": "Premium grill",
+     "ar": "المشاوي الفاخرة",
+     "items_en": "2 kg shish tawouk\n2 kg lamb kebab\n2 kg tikka\n10 orders lamb chops\n10 orders grilled jumbo shrimp\n20 pieces arayes\n5 orders grilled chicken\nGrilled vegetables: 1 kg tomato, 1 kg onion, ½ kg green pepper\n½ kg pickles\n15 packets Lebanese bread",
+     "items_ar": "٢ كغ شيش طاووق\n٢ كغ كباب غنم\n٢ كغ تكا\n١٠ أطباق ريش غنم\n١٠ أطباق روبيان جامبو مشوي\n٢٠ قطعة عرايس\n٥ أطباق دجاج مشوي\nخضار مشوية: ١ كغ طماطم، ١ كغ بصل، ½ كغ فلفل أخضر\n½ كغ مخلل\n١٥ ربطة خبز لبناني"
+    },
+    {
+     "en": "Premium mezze",
+     "ar": "المازة الفاخرة",
+     "items_en": "1½ kg hummus\n1½ kg moutabal\n8 orders fattoush\n8 orders tabbouleh\n10 orders vine leaves\n5 orders muhammara\n5 orders rocca with beetroot",
+     "items_ar": "١½ كغ حمص\n١½ كغ متبل\n٨ أطباق فتوش\n٨ أطباق تبولة\n١٠ أطباق ورق عنب\n٥ أطباق محمرة\n٥ أطباق جرجير مع الشمندر"
+    }
+   ]
+  },
+  {
+   "group": "live",
+   "price": "12.000",
+   "serves": 20,
+   "min_guests": 20,
+   "cuisine": null,
+   "en": "Burger Station",
+   "ar": "محطة البرغر",
+   "text_en": "Burgers and sliders off the flat top, with fries and sauces.",
+   "text_ar": "برغر وسلايدرز من على الصاج، مع البطاطس والصلصات.",
+   "equipment_en": "Flat-top grill and fryer",
+   "equipment_ar": "صاج مسطح وقلاية",
+   "sections": [
+    {
+     "en": "Burgers and sliders",
+     "ar": "البرغر والسلايدرز",
+     "items_en": "40 beef sliders and 40 crispy chicken sliders\nor 20 cheeseburgers and 20 crispy chicken burgers",
+     "items_ar": "٤٠ سلايدر لحم و٤٠ سلايدر دجاج مقرمش\nأو ٢٠ تشيز برغر و٢٠ برغر دجاج مقرمش"
+    },
+    {
+     "en": "Fryer",
+     "ar": "المقليات",
+     "items_en": "2 packets French fries\n2 packets wedges\n60 pieces chicken tenders\n30 pieces mozzarella sticks\n1 packet onion rings",
+     "items_ar": "٢ كيس بطاطس مقلية\n٢ كيس بطاطس ودجز\n٦٠ قطعة تندرز دجاج\n٣٠ قطعة أصابع موزاريلا\n١ كيس حلقات بصل"
+    },
+    {
+     "en": "Sauces",
+     "ar": "الصلصات",
+     "items_en": "½ litre spicy mayo\n½ litre honey mustard\n½ litre BBQ sauce\n1 litre ketchup",
+     "items_ar": "½ لتر مايونيز حار\n½ لتر خردل بالعسل\n½ لتر صلصة باربكيو\n١ لتر كاتشب"
+    }
+   ]
+  },
+  {
+   "group": "live",
+   "price": "5.000",
+   "serves": 20,
+   "min_guests": 20,
+   "cuisine": "lebanese",
+   "en": "Fryer Station",
+   "ar": "محطة المقليات",
+   "text_en": "French fries, fried pastries, chicken tenders and mozzarella sticks.",
+   "text_ar": "بطاطس مقلية، معجنات مقلية، تندرز دجاج وأصابع موزاريلا.",
+   "equipment_en": "Fryer",
+   "equipment_ar": "قلاية",
+   "sections": [
+    {
+     "en": "Live station",
+     "ar": "المحطة الحية",
+     "items_en": "2 packets French fries\n60 pieces chicken tenders\n30 pieces mozzarella sticks\n1 packet onion rings\n20 pieces potato kibbeh\n20 pieces fried kibbeh\n4 orders cheese sambousek\n4 orders vegetable sambousek",
+     "items_ar": "٢ كيس بطاطس مقلية\n٦٠ قطعة تندرز دجاج\n٣٠ قطعة أصابع موزاريلا\n١ كيس حلقات بصل\n٢٠ قطعة كبة بطاطس\n٢٠ قطعة كبة مقلية\n٤ أطباق سمبوسك جبنة\n٤ أطباق سمبوسك خضار"
+    }
+   ]
+  },
+  {
+   "group": "live",
+   "price": "5.000",
+   "serves": 20,
+   "min_guests": 20,
+   "cuisine": "lebanese",
+   "en": "Mezze Station",
+   "ar": "محطة المازة",
+   "text_en": "Cold appetizers and salads.",
+   "text_ar": "مقبلات باردة وسلطات.",
+   "equipment_en": "Serving dishes and bowls",
+   "equipment_ar": "أطباق وأوعية تقديم",
+   "sections": [
+    {
+     "en": "Appetizers and salads",
+     "ar": "المقبلات والسلطات",
+     "items_en": "1½ kg hummus\n1½ kg moutabal\n10 orders fattoush\n10 orders tabbouleh\n10 orders vine leaves\n5 orders muhammara\n5 orders rocca with beetroot",
+     "items_ar": "١½ كغ حمص\n١½ كغ متبل\n١٠ أطباق فتوش\n١٠ أطباق تبولة\n١٠ أطباق ورق عنب\n٥ أطباق محمرة\n٥ أطباق جرجير مع الشمندر"
+    }
+   ]
+  },
+  {
+   "group": "wnr",
+   "price": "15.000",
+   "serves": 20,
+   "min_guests": null,
+   "cuisine": "japanese",
+   "en": "Wok n Roll 15 KD menu",
+   "ar": "قائمة ووك أند رول ١٥ د.ك",
+   "text_en": "19 sashimi, nigiri and maki dishes.",
+   "text_ar": "١٩ طبقًا من الساشيمي والنيغيري والماكي.",
+   "equipment_en": "",
+   "equipment_ar": "",
+   "sections": [
+    {
+     "en": "Sashimi",
+     "ar": "ساشيمي",
+     "items_en": "4 × Salmon Jalapeño",
+     "items_ar": "٤ × سالمون هالابينو"
+    },
+    {
+     "en": "Nigiri",
+     "ar": "نيغيري",
+     "items_en": "5 × Yaki Salmon Sushi\n5 × Spicy Salmon Sushi\n3 × Temari Sushi",
+     "items_ar": "٥ × ياكي سلمون سوشي\n٥ × سالمون سوشي حار\n٣ × تيماري سوشي"
+    },
+    {
+     "en": "Maki & temaki",
+     "ar": "ماكي وتيماكي",
+     "items_en": "3 × California Maki\n3 × Salmon Avocado\n3 × Shrimp Lovers\n3 × Crunchy Maki\n3 × Dragon Maki\n3 × Dana Maki\n2 × Crab Style Maki\n3 × Kani Kani\n3 × M & M\n3 × Hashem - Oto Maki\n5 × Cocktail Maki\n3 × Party Maki\n2 × 3 zoz Maki\n2 × Greenada Maki\n2 × Spicy Caliva",
+     "items_ar": "٣ × كاليفورنيا ماكي\n٣ × سالمون افوكادو\n٣ × روبيان لوفرز\n٣ × كرانشي ماكي\n٣ × دراجون ماكي\n٣ × دانه ماكي\n٢ × كراب ستايل ماكي\n٣ × كاني كاني\n٣ × ام ان ام\n٣ × هاشيموتو ماكي\n٥ × كوكتيل ماكي\n٣ × بارتي ماكي\n٢ × عزوز ماكي\n٢ × جرينادا\n٢ × سبايسي كاليفا"
+    }
+   ]
+  },
+  {
+   "group": "wnr",
+   "price": "20.000",
+   "serves": 20,
+   "min_guests": null,
+   "cuisine": "japanese",
+   "en": "Wok n Roll 20 KD menu",
+   "ar": "قائمة ووك أند رول ٢٠ د.ك",
+   "text_en": "25 sashimi, nigiri and maki dishes, plus live teppanyaki, frying and sushi stations.",
+   "text_ar": "٢٥ طبقًا من الساشيمي والنيغيري والماكي، مع محطات حية للتيبانياكي والقلي والسوشي.",
+   "equipment_en": "",
+   "equipment_ar": "",
+   "sections": [
+    {
+     "en": "Sashimi",
+     "ar": "ساشيمي",
+     "items_en": "3 × Mixed Style Sashimi\n3 × Crispy Sashimi Cocktail\n3 × Colored Wave\n3 × Hamachi Sashimi",
+     "items_ar": "٣ × ستايل مكس ساشيمي\n٣ × كرسبي ساشيمي كوكتيل\n٣ × كولوريد وييف\n٣ × هاماتشي ساشيمى"
+    },
+    {
+     "en": "Nigiri",
+     "ar": "نيغيري",
+     "items_en": "5 × Spicy Salmon Sushi\n5 × Yaki Salmon Sushi\n3 × Ebi Sushi\n3 × Tobbiko Gunkan",
+     "items_ar": "٥ × سالمون سوشي حار\n٥ × ياكي سلمون سوشي\n٣ × روبيان سوشي\n٣ × توبيكو جانكن"
+    },
+    {
+     "en": "Maki & temaki",
+     "ar": "ماكي وتيماكي",
+     "items_en": "3 × Fire Haitham Maki\n3 × Spicy Crab Tempura\n3 × California Temaki\n3 × Salmon Avocado\n3 × Shrimp Lovers\n3 × Mikata Maki\n3 × Roaa Maki\n3 × Orange County\n3 × Crab Style Maki\n3 × M & M\n3 × Kani Kani\n5 × Dune\n5 × Reem Maki\n3 × Nosa Enkai Maki\n3 × Volcano\n3 × Cocktail Maki\n3 × Party Maki",
+     "items_ar": "٣ × فايرهيثم ماكي\n٣ × سبايسي كراب تيمبورا\n٣ × كاليفورنيا تيماكي\n٣ × سالمون افوكادو\n٣ × روبيان لوفرز\n٣ × ميكاتا ماكي\n٣ × رؤي ماكي\n٣ × اورنج كاونتي\n٣ × كراب ستايل ماكي\n٣ × ام ان ام\n٣ × كاني كاني\n٥ × دوون\n٥ × ريم ماكي\n٣ × نوسا اينكاي ماكي\n٣ × فولكينو\n٣ × كوكتيل ماكي\n٣ × بارتي ماكي"
+    },
+    {
+     "en": "Live stations",
+     "ar": "المحطات الحية",
+     "items_en": "Live Cooking Teppanyaki Station\nLive Frying Station\nLive Sushi Station",
+     "items_ar": "الطهي الحي في محطة تيبانياكي\nمحطة القلي الحي\nمحطة السوشي الحية"
+    }
+   ]
+  },
+  {
+   "group": "wnr",
+   "price": "25.000",
+   "serves": 20,
+   "min_guests": null,
+   "cuisine": "japanese",
+   "en": "Wok n Roll 25 KD menu",
+   "ar": "قائمة ووك أند رول ٢٥ د.ك",
+   "text_en": "25 sashimi, nigiri and maki dishes, plus live teppanyaki, frying and sushi stations.",
+   "text_ar": "٢٥ طبقًا من الساشيمي والنيغيري والماكي، مع محطات حية للتيبانياكي والقلي والسوشي.",
+   "equipment_en": "",
+   "equipment_ar": "",
+   "sections": [
+    {
+     "en": "Sashimi",
+     "ar": "ساشيمي",
+     "items_en": "3 × Julienned Sashimi\n3 × Colored Wave\n3 × Tuna Tataki\n3 × X/O Sashimi\n3 × Mixed Style Sashimi",
+     "items_ar": "٣ × جوليان ساشيمي\n٣ × كولوريد وييف\n٣ × تونه تاتاكي\n٣ × اكس او ساشيمي\n٣ × ستايل مكس ساشيمي"
+    },
+    {
+     "en": "Nigiri",
+     "ar": "نيغيري",
+     "items_en": "10 × Oshi Sushi\n3 × The Seven Samurai\n10 × Shake Sushi Salmon\n10 × Yaki Salmon Sushi",
+     "items_ar": "١٠ × اوشي سوشي\n٣ × الساموراي السبع\n١٠ × شاكي سوشي سالمون\n١٠ × ياكي سلمون سوشي"
+    },
+    {
+     "en": "Maki & temaki",
+     "ar": "ماكي وتيماكي",
+     "items_en": "3 × Jojo Maki\n3 × California Temaki\n3 × Atom Maki\n3 × Off Shore Maki\n3 × Philadelphia Roll\n3 × Ocean Maki\n3 × Shrimp Lovers\n3 × Nafoos Maki\n3 × Orange County\n3 × Monster Maki\n3 × Rainbow\n5 × Kani Kani\n5 × Dune\n5 × Volcano\n5 × Ranoon Maki\n3 × Rio de Janeiro Maki",
+     "items_ar": "٣ × جوجو ماكي\n٣ × كاليفورنيا تيماكي\n٣ × اتوم ماكي\n٣ × اوف شور ماكي\n٣ × فيلاديلفيا رول\n٣ × اوشن ماكي\n٣ × روبيان لوفرز\n٣ × نافوس ماكي\n٣ × اورنج كاونتي\n٣ × مونستر ماكي\n٣ × رينبو\n٥ × كاني كاني\n٥ × دوون\n٥ × فولكينو\n٥ × رانون ماكي\n٣ × ريو دي جانيرو ماكي"
+    },
+    {
+     "en": "Live stations",
+     "ar": "المحطات الحية",
+     "items_en": "Live Cooking Teppanyaki Station\nLive Frying Station\nLive Sushi Station",
+     "items_ar": "الطهي الحي في محطة تيبانياكي\nمحطة القلي الحي\nمحطة السوشي الحية"
+    }
+   ]
+  },
+  {
+   "group": "wnr",
+   "price": "30.000",
+   "serves": 20,
+   "min_guests": null,
+   "cuisine": "japanese",
+   "en": "Wok n Roll 30 KD menu",
+   "ar": "قائمة ووك أند رول ٣٠ د.ك",
+   "text_en": "35 sashimi, nigiri and maki dishes, plus live teppanyaki, frying and sushi stations.",
+   "text_ar": "٣٥ طبقًا من الساشيمي والنيغيري والماكي، مع محطات حية للتيبانياكي والقلي والسوشي.",
+   "equipment_en": "",
+   "equipment_ar": "",
+   "sections": [
+    {
+     "en": "Sashimi",
+     "ar": "ساشيمي",
+     "items_en": "3 × Julienned Sashimi\n3 × Colored Wave\n3 × Tuna Tataki\n3 × X/O Sashimi\n3 × Hamachi Sashimi",
+     "items_ar": "٣ × جوليان ساشيمي\n٣ × كولوريد وييف\n٣ × تونه تاتاكي\n٣ × اكس او ساشيمي\n٣ × هاماتشي ساشيمى"
+    },
+    {
+     "en": "Nigiri",
+     "ar": "نيغيري",
+     "items_en": "10 × Oshi Sushi\n5 × Ikura Gunkan\n10 × Shake Sushi Salmon\n10 × Ebi Sushi",
+     "items_ar": "١٠ × اوشي سوشي\n٥ × اكورا جانكن\n١٠ × شاكي سوشي سالمون\n١٠ × روبيان سوشي"
+    },
+    {
+     "en": "Maki & temaki",
+     "ar": "ماكي وتيماكي",
+     "items_en": "3 × Jojo Maki\n3 × California Temaki\n3 × Atom Maki\n3 × Off Shore Maki\n3 × Philadelphia Roll\n3 × Ocean Maki\n3 × Dragon Maki\n3 × Shrimp Lovers\n3 × Nafoos Maki\n3 × Orange County\n3 × Monster Maki\n3 × Rainbow\n3 × Kani Kani\n3 × Dune\n3 × Hashem - Oto Maki\n3 × Volcano\n3 × Ranoon Maki\n3 × Rio de Janeiro Maki\n3 × Reem Maki\n3 × 3 zoz Maki\n3 × Cocktail Maki\n3 × Greenada Maki\n3 × Spicy Caliva\n3 × Hawaiian\n3 × Tempura Tuna Maki\n3 × 7 oor Maki",
+     "items_ar": "٣ × جوجو ماكي\n٣ × كاليفورنيا تيماكي\n٣ × اتوم ماكي\n٣ × اوف شور ماكي\n٣ × فيلاديلفيا رول\n٣ × اوشن ماكي\n٣ × دراجون ماكي\n٣ × روبيان لوفرز\n٣ × نافوس ماكي\n٣ × اورنج كاونتي\n٣ × مونستر ماكي\n٣ × رينبو\n٣ × كاني كاني\n٣ × دوون\n٣ × هاشيموتو ماكي\n٣ × فولكينو\n٣ × رانون ماكي\n٣ × ريو دي جانيرو ماكي\n٣ × ريم ماكي\n٣ × عزوز ماكي\n٣ × كوكتيل ماكي\n٣ × جرينادا\n٣ × سبايسي كاليفا\n٣ × هاوايين\n٣ × تمبورا تونة ماكي\n٣ × حور ماكي"
+    },
+    {
+     "en": "Live stations",
+     "ar": "المحطات الحية",
+     "items_en": "Live Cooking Teppanyaki Station\nLive Frying Station\nLive Sushi Station",
+     "items_ar": "الطهي الحي في محطة تيبانياكي\nمحطة القلي الحي\nمحطة السوشي الحية"
+    }
+   ]
+  }
+ ],
+ "categories": [
+  {
+   "en": "Soup",
+   "ar": "الشوربات",
+   "dishes": [
+    {
+     "en": "Chicken Corn Soup",
+     "ar": "شوربة الدجاج بالذره",
+     "price": "1.950"
+    },
+    {
+     "en": "Hot & Sour Soup",
+     "ar": "شوربة الحامض الحاره",
+     "price": "1.950"
+    },
+    {
+     "en": "Kani Tama Soup",
+     "ar": "شوربة كاني تاما",
+     "price": "1.950"
+    },
+    {
+     "en": "Broccoli Soup",
+     "ar": "شوربة البروكلي",
+     "price": "1.950"
+    },
+    {
+     "en": "Chicken Mushroom",
+     "ar": "شوربة الدجاج بالفطر",
+     "price": "1.950"
+    },
+    {
+     "en": "Seafood Soup",
+     "ar": "شوربة المأكولات البحرية",
+     "price": "1.950"
+    },
+    {
+     "en": "Tom Yum Soup",
+     "ar": "شوربة تم يم",
+     "price": "1.950"
+    },
+    {
+     "en": "Creamy Thai Soup",
+     "ar": "شوربة تايلاندية كريمية",
+     "price": "1.950"
+    },
+    {
+     "en": "Black Mushroom",
+     "ar": "شوربة الفطر الاسود",
+     "price": "1.950"
+    },
+    {
+     "en": "Sweet Crab Soup",
+     "ar": "شوربة القبقب الحلوة",
+     "price": "1.950"
+    },
+    {
+     "en": "Miso Soup",
+     "ar": "شوربة ميسو",
+     "price": "1.950"
+    }
+   ]
+  },
+  {
+   "en": "Kids’ Menu",
+   "ar": "قائمة الأطفال",
+   "dishes": [
+    {
+     "en": "Chicken Nuggets",
+     "ar": "دجاج ناغتس",
+     "price": "3.000"
+    },
+    {
+     "en": "Chicken Fingers",
+     "ar": "أصابع دجاج",
+     "price": "3.000"
+    },
+    {
+     "en": "Crispy Chicken",
+     "ar": "دجاج مقرمش",
+     "price": "3.000"
+    },
+    {
+     "en": "Shrimp Fingers",
+     "ar": "أصابع الجمبري",
+     "price": "3.000"
+    },
+    {
+     "en": "Shrimp Bites",
+     "ar": "لقيمات الجمبري",
+     "price": "3.000"
+    },
+    {
+     "en": "Buffalo Tenders",
+     "ar": "تندرز بوفالو",
+     "price": "3.000"
+    }
+   ]
+  },
+  {
+   "en": "Salads",
+   "ar": "السلطات",
+   "dishes": [
+    {
+     "en": "Kale & Quinoa Salad",
+     "ar": "سلطة الكيل و الكونوا",
+     "price": "3.950"
+    },
+    {
+     "en": "Chicken Caesar Salad",
+     "ar": "سلطة سيزر بالدجاج",
+     "price": "4.200"
+    },
+    {
+     "en": "Rio Salad",
+     "ar": "سلطة ريو",
+     "price": "4.200"
+    },
+    {
+     "en": "Tanima Salad",
+     "ar": "سلطة تانيما",
+     "price": "4.200"
+    },
+    {
+     "en": "Salmon Salad",
+     "ar": "سلطة السالمون",
+     "price": "4.500"
+    },
+    {
+     "en": "Midori Salad",
+     "ar": "سلطة ميدوري",
+     "price": "4.200"
+    },
+    {
+     "en": "Kaiju Salad",
+     "ar": "سلطة كايجو",
+     "price": "4.400"
+    },
+    {
+     "en": "Crispy Salad",
+     "ar": "سلطة كريسبي",
+     "price": "4.200"
+    },
+    {
+     "en": "Seafood Salad",
+     "ar": "سلطة المأكولات البحرية",
+     "price": "4.250"
+    },
+    {
+     "en": "Crab Avocado Salad",
+     "ar": "سلطة الكراب والأفوكادو",
+     "price": "4.400"
+    },
+    {
+     "en": "Shrimp Mayo Salad",
+     "ar": "سلطة الروبيان مايو",
+     "price": "4.200"
+    },
+    {
+     "en": "Sweet Potato Salad",
+     "ar": "سلطة البطاطا الحلوة",
+     "price": "4.350"
+    }
+   ]
+  },
+  {
+   "en": "Bites",
+   "ar": "المقبلات",
+   "dishes": [
+    {
+     "en": "Okonomiyake",
+     "ar": "أوكونومياكي",
+     "price": "4.200"
+    },
+    {
+     "en": "Fried Tofu",
+     "ar": "توفو مقلي",
+     "price": "4.200"
+    },
+    {
+     "en": "Shrimp Dumpling",
+     "ar": "دمبلنج الروبيان",
+     "price": "4.250"
+    },
+    {
+     "en": "Shrimp On Toast",
+     "ar": "روبيان بالتوست المحمص",
+     "price": "3.800"
+    },
+    {
+     "en": "Spicy Pink Shrimp",
+     "ar": "روبيان بالصلصة الوردية الحارة",
+     "price": "5.200"
+    },
+    {
+     "en": "Sweet Pink Shrimp",
+     "ar": "روبيان بالصلصة الوردية الحلوه",
+     "price": "5.200"
+    },
+    {
+     "en": "Crispy Kani",
+     "ar": "كاني مقرمش",
+     "price": "5.750"
+    },
+    {
+     "en": "Chicken Lollipop",
+     "ar": "دجاج لولي بوب",
+     "price": "3.950"
+    },
+    {
+     "en": "Manchurian Lollipop",
+     "ar": "دجاج منشورين لولي بوب",
+     "price": "3.900"
+    },
+    {
+     "en": "Fried Beans",
+     "ar": "فاصوليا خضراء مقلية",
+     "price": "3.000"
+    },
+    {
+     "en": "Buffalo Shrimp",
+     "ar": "بافلو روبيان",
+     "price": "4.600"
+    },
+    {
+     "en": "Buffalo Chicken",
+     "ar": "بافلو دجاج",
+     "price": "4.000"
+    },
+    {
+     "en": "Beef Tataki",
+     "ar": "لحم تاتاكي",
+     "price": "6.200"
+    },
+    {
+     "en": "Banzai Shrimp",
+     "ar": "روبيان بانزاي",
+     "price": "4.650"
+    },
+    {
+     "en": "Crispy Plum Shrimp",
+     "ar": "روبيان بلم المقرمش",
+     "price": "4.450"
+    },
+    {
+     "en": "Crispy Plum Chicken",
+     "ar": "دجاج بلم مقرمش",
+     "price": "4.000"
+    },
+    {
+     "en": "Shrimp Gyoza",
+     "ar": "روبيان جيوزا",
+     "price": "3.000"
+    },
+    {
+     "en": "Veggie Dumpling",
+     "ar": "دامبلينج الخضار",
+     "price": "3.600"
+    },
+    {
+     "en": "Chicken Dumpling",
+     "ar": "دامبلينج الدجاج",
+     "price": "3.950"
+    },
+    {
+     "en": "Edamame",
+     "ar": "ادمامي",
+     "price": "2.200"
+    },
+    {
+     "en": "Edamame Spicy",
+     "ar": "ادمامي بالفلفل",
+     "price": "2.600"
+    },
+    {
+     "en": "Fried Edamame",
+     "ar": "ادمامي مقلي",
+     "price": "2.600"
+    },
+    {
+     "en": "Garlic Edamame",
+     "ar": "ادمامي بالثوم",
+     "price": "2.600"
+    },
+    {
+     "en": "Kani Furai",
+     "ar": "كاني فوراي",
+     "price": "4.500"
+    },
+    {
+     "en": "Negimayaki",
+     "ar": "نيجمياكي",
+     "price": "4.350"
+    },
+    {
+     "en": "Beef Furai",
+     "ar": "لحم فوراي",
+     "price": "5.500"
+    },
+    {
+     "en": "Tempura Ebi",
+     "ar": "تيمبورا روبيان",
+     "price": "5.200"
+    },
+    {
+     "en": "Tempura Seafood",
+     "ar": "تيمبورا بحري",
+     "price": "6.250"
+    },
+    {
+     "en": "Tempura Veggie",
+     "ar": "تيمبورا خضار",
+     "price": "4.000"
+    },
+    {
+     "en": "Yakitori",
+     "ar": "ياكيتوري",
+     "price": "3.850"
+    },
+    {
+     "en": "Shrimp Cocktail",
+     "ar": "روبيان كوكتيل",
+     "price": "4.950"
+    },
+    {
+     "en": "Shrimp Cocktail S",
+     "ar": "روبيان كوكتيل صغير",
+     "price": "3.950"
+    },
+    {
+     "en": "Shrimp Cocktail L",
+     "ar": "روبيان كوكتيل كبير",
+     "price": "4.950"
+    },
+    {
+     "en": "Zinzai Chicken",
+     "ar": "دجاج زانزاي",
+     "price": "4.600"
+    },
+    {
+     "en": "Crunchy Ebi",
+     "ar": "روبيان كرانشي",
+     "price": "4.950"
+    },
+    {
+     "en": "Ebi Potato Croquettes",
+     "ar": "كروكيت البطاطس بالروبيان",
+     "price": "3.950"
+    }
+   ]
+  },
+  {
+   "en": "Sashimi",
+   "ar": "ساشيمي",
+   "dishes": [
+    {
+     "en": "Salmon Tart",
+     "ar": "سالمون تارت",
+     "price": "6.200"
+    },
+    {
+     "en": "Crispy Rice Sashimi",
+     "ar": "كريسبي رايز ساشيمي",
+     "price": "6.650"
+    },
+    {
+     "en": "Inoki Tuna Pizza",
+     "ar": "اينوكي تونا بيتزا",
+     "price": "5.300"
+    },
+    {
+     "en": "Little Mermaid Sashimi",
+     "ar": "ليتل ميرميد ساشيمي",
+     "price": "8.150"
+    },
+    {
+     "en": "Julienned Sashimi",
+     "ar": "جوليان ساشيمي",
+     "price": "5.150"
+    },
+    {
+     "en": "Mixed Style Sashimi",
+     "ar": "ستايل مكس ساشيمي",
+     "price": "5.150"
+    },
+    {
+     "en": "Blanched Marytail",
+     "ar": "بلانشيد ميري تيل",
+     "price": "5.100"
+    },
+    {
+     "en": "Crispy Sashimi Cocktail",
+     "ar": "كرسبي ساشيمي كوكتيل",
+     "price": "5.300"
+    },
+    {
+     "en": "Colored Wave",
+     "ar": "كولوريد وييف",
+     "price": "5.500"
+    },
+    {
+     "en": "Shake Lemon",
+     "ar": "شاكي ليمون",
+     "price": "4.750"
+    },
+    {
+     "en": "Tuna Tataki",
+     "ar": "تونه تاتاكي",
+     "price": "5.150"
+    },
+    {
+     "en": "Chilli Hamachi",
+     "ar": "هاماتشي بالفلفل",
+     "price": "5.150"
+    },
+    {
+     "en": "Miso Sashimi",
+     "ar": "ميسو ساشيمي",
+     "price": "5.750"
+    },
+    {
+     "en": "Salmon Jalapeño",
+     "ar": "سالمون هالابينو",
+     "price": "5.250"
+    },
+    {
+     "en": "X/O Sashimi",
+     "ar": "اكس او ساشيمي",
+     "price": "5.150"
+    },
+    {
+     "en": "Ocean Nachos",
+     "ar": "اوشن ناتشوز",
+     "price": "8.900"
+    },
+    {
+     "en": "Shake Sashimi",
+     "ar": "سالمون ساشيمي",
+     "price": "2.800"
+    },
+    {
+     "en": "Tuna Sashimi",
+     "ar": "تونه ساشيمي",
+     "price": "3.650"
+    },
+    {
+     "en": "Akami Sashimi",
+     "ar": "أكامي ساشيمي",
+     "price": "4.600"
+    },
+    {
+     "en": "Hamachi Sashimi",
+     "ar": "هاماتشي ساشيمى",
+     "price": "4.000"
+    },
+    {
+     "en": "Kani Sashimi",
+     "ar": "كاني ساشيمي",
+     "price": "2.450"
+    },
+    {
+     "en": "Bin-Toro Sashimi",
+     "ar": "بين تورو ساشيمي",
+     "price": "4.350"
+    },
+    {
+     "en": "O - Toro Tart",
+     "ar": "اوتورو تارت",
+     "price": "7.100"
+    }
+   ]
+  },
+  {
+   "en": "Nigiri",
+   "ar": "نيغيري",
+   "dishes": [
+    {
+     "en": "The City Roll",
+     "ar": "ذا سيتي روول",
+     "price": "4.650"
+    },
+    {
+     "en": "Tempura Sushi",
+     "ar": "روبيان تمبورا سوشي",
+     "price": "4.000"
+    },
+    {
+     "en": "Salmon Gunkan",
+     "ar": "سالمون جانكن",
+     "price": "3.600"
+    },
+    {
+     "en": "Oshi Sushi",
+     "ar": "اوشي سوشي",
+     "price": "3.400"
+    },
+    {
+     "en": "Spicy Salmon Sushi",
+     "ar": "سالمون سوشي حار",
+     "price": "3.200"
+    },
+    {
+     "en": "Spicy Akami Sushi",
+     "ar": "تونه سوشي حاره",
+     "price": "4.800"
+    },
+    {
+     "en": "Yaki Salmon Sushi",
+     "ar": "ياكي سلمون سوشي",
+     "price": "3.350"
+    },
+    {
+     "en": "Beef Sushi",
+     "ar": "شرائح اللحم سوشي",
+     "price": "6.750"
+    },
+    {
+     "en": "Ikura Gunkan",
+     "ar": "اكورا جانكن",
+     "price": "3.400"
+    },
+    {
+     "en": "The Seven Samurai",
+     "ar": "الساموراي السبع",
+     "price": "7.900"
+    },
+    {
+     "en": "Temari Sushi",
+     "ar": "تيماري سوشي",
+     "price": "7.900"
+    },
+    {
+     "en": "Shake Sushi Salmon",
+     "ar": "شاكي سوشي سالمون",
+     "price": "2.600"
+    },
+    {
+     "en": "Maguro Sushi Tuna",
+     "ar": "تونة سوشي ماجورو",
+     "price": "3.600"
+    },
+    {
+     "en": "Akami Sushi",
+     "ar": "أكامي سوشي",
+     "price": "4.650"
+    },
+    {
+     "en": "O - Toro Sushi",
+     "ar": "تونه سوشي اوتورو",
+     "price": "6.650"
+    },
+    {
+     "en": "Hamachi Sushi",
+     "ar": "هاماتشي سوشي",
+     "price": "4.000"
+    },
+    {
+     "en": "Unagi Sushi",
+     "ar": "اوناجي سوشي",
+     "price": "4.850"
+    },
+    {
+     "en": "Kani Sushi",
+     "ar": "كاني سوشي",
+     "price": "2.300"
+    },
+    {
+     "en": "Ebi Sushi",
+     "ar": "روبيان سوشي",
+     "price": "2.300"
+    },
+    {
+     "en": "Ama - Ebi Sushi",
+     "ar": "روبيان اما ابي سوشي",
+     "price": "2.200"
+    },
+    {
+     "en": "Tobbiko Gunkan",
+     "ar": "توبيكو جانكن",
+     "price": "2.400"
+    },
+    {
+     "en": "Botan Ebi",
+     "ar": "بوتان ايبي سوشي",
+     "price": "2.200"
+    },
+    {
+     "en": "Tempura Iwashi",
+     "ar": "تمبورا ايواشي",
+     "price": "2.350"
+    },
+    {
+     "en": "Iwashi Sushi",
+     "ar": "ايواشي سوشي",
+     "price": "2.100"
+    },
+    {
+     "en": "Shime Saba",
+     "ar": "شايم سابا سوشي",
+     "price": "2.100"
+    }
+   ]
+  },
+  {
+   "en": "Rolls & Temaki",
+   "ar": "رول وتيماكي",
+   "dishes": [
+    {
+     "en": "Tornado",
+     "ar": "تورنيدو",
+     "price": "4.400"
+    },
+    {
+     "en": "Veggie Spring Roll",
+     "ar": "لفائف الخضار المقليه",
+     "price": "2.450"
+    },
+    {
+     "en": "Mix Spring Roll",
+     "ar": "لفائف مشكله مقليه",
+     "price": "3.100"
+    },
+    {
+     "en": "Spring Roll",
+     "ar": "لفائف مقليه",
+     "price": "2.750"
+    },
+    {
+     "en": "Spicy Tempura Roll",
+     "ar": "لفائف التمبورا الحاره",
+     "price": "4.000"
+    },
+    {
+     "en": "Salmon Spring Roll",
+     "ar": "سبرينج رول سلمون",
+     "price": "3.100"
+    },
+    {
+     "en": "Noodles Spring Roll",
+     "ar": "نودلز سبرينج رول",
+     "price": "3.000"
+    },
+    {
+     "en": "Chicken Rice Roll",
+     "ar": "لفائف الأرز بالدجاج",
+     "price": "4.400"
+    },
+    {
+     "en": "Beef Rice Roll",
+     "ar": "لفائف الأرز باللحم",
+     "price": "4.550"
+    },
+    {
+     "en": "Twister",
+     "ar": "تويستر",
+     "price": "4.400"
+    },
+    {
+     "en": "Typhoon",
+     "ar": "تايفون",
+     "price": "4.400"
+    },
+    {
+     "en": "California Temaki",
+     "ar": "كاليفورنيا تيماكي",
+     "price": "3.700"
+    },
+    {
+     "en": "Spicy Shrimp Temaki",
+     "ar": "روبيان حار تيماكي",
+     "price": "4.400"
+    },
+    {
+     "en": "Fuji Temaki",
+     "ar": "فوجي تيماكي",
+     "price": "4.400"
+    }
+   ]
+  },
+  {
+   "en": "Maki",
+   "ar": "ماكي",
+   "dishes": [
+    {
+     "en": "Dragon Zyood Maki",
+     "ar": "دراجون زيود ماكي",
+     "price": "4.950"
+    },
+    {
+     "en": "Fire Haitham Maki",
+     "ar": "فايرهيثم ماكي",
+     "price": "6.700"
+    },
+    {
+     "en": "Jojo Maki",
+     "ar": "جوجو ماكي",
+     "price": "5.750"
+    },
+    {
+     "en": "Spicy Crab Tempura",
+     "ar": "سبايسي كراب تيمبورا",
+     "price": "5.150"
+    },
+    {
+     "en": "Hinoiri Maki",
+     "ar": "هينوري ماكي",
+     "price": "5.150"
+    },
+    {
+     "en": "M Tiger Maki",
+     "ar": "ام تايجر ماكي",
+     "price": "5.500"
+    },
+    {
+     "en": "Tempura Maki",
+     "ar": "تيمبورا ماكي",
+     "price": "4.000"
+    },
+    {
+     "en": "California Maki",
+     "ar": "كاليفورنيا ماكي",
+     "price": "4.400"
+    },
+    {
+     "en": "Atom Maki",
+     "ar": "اتوم ماكي",
+     "price": "5.500"
+    },
+    {
+     "en": "Avocado Maki",
+     "ar": "افوكادو ماكي",
+     "price": "2.550"
+    },
+    {
+     "en": "Shake Maki",
+     "ar": "شاكي ماكي",
+     "price": "3.000"
+    },
+    {
+     "en": "Kani Maki",
+     "ar": "كاني ماكي",
+     "price": "2.650"
+    },
+    {
+     "en": "Kappa Maki",
+     "ar": "كابا ماكي",
+     "price": "2.200"
+    },
+    {
+     "en": "Tekka Maki",
+     "ar": "تيكا ماكي",
+     "price": "5.400"
+    },
+    {
+     "en": "Veggie Maki",
+     "ar": "ماكي الخضار",
+     "price": "3.250"
+    },
+    {
+     "en": "Unagi Maki",
+     "ar": "اوناجي ماكي",
+     "price": "5.500"
+    },
+    {
+     "en": "Salmon Avocado",
+     "ar": "سالمون افوكادو",
+     "price": "4.500"
+    },
+    {
+     "en": "Off Shore Maki",
+     "ar": "اوف شور ماكي",
+     "price": "5.550"
+    },
+    {
+     "en": "Ebi Kani Maki",
+     "ar": "ايبي كاني ماكي",
+     "price": "4.850"
+    },
+    {
+     "en": "Spicy Spider Maki",
+     "ar": "سبايسي سبايدر ماكي",
+     "price": "4.850"
+    },
+    {
+     "en": "Philadelphia Roll",
+     "ar": "فيلاديلفيا رول",
+     "price": "4.600"
+    },
+    {
+     "en": "Black Panther Maki",
+     "ar": "بلاك بانثر ماكي",
+     "price": "6.000"
+    },
+    {
+     "en": "Magma Maki",
+     "ar": "ماجما ماكي",
+     "price": "4.650"
+    },
+    {
+     "en": "Ocean Maki",
+     "ar": "اوشن ماكي",
+     "price": "4.500"
+    },
+    {
+     "en": "Sea Shell Maki",
+     "ar": "سي شيل ماكي",
+     "price": "5.500"
+    },
+    {
+     "en": "Crazy Maki",
+     "ar": "كريزي ماكي",
+     "price": "4.950"
+    },
+    {
+     "en": "Twins Maki",
+     "ar": "توينز ماكي",
+     "price": "5.200"
+    },
+    {
+     "en": "Fury Salmon",
+     "ar": "فيوري سالمون",
+     "price": "5.600"
+    },
+    {
+     "en": "Shrimp Lovers",
+     "ar": "روبيان لوفرز",
+     "price": "4.900"
+    },
+    {
+     "en": "Ninjin Maki",
+     "ar": "نينجن ماكي",
+     "price": "2.950"
+    },
+    {
+     "en": "Crunchy Maki",
+     "ar": "كرانشي ماكي",
+     "price": "5.400"
+    },
+    {
+     "en": "Caterpillar Maki",
+     "ar": "كاتربيلر ماكي",
+     "price": "5.300"
+    },
+    {
+     "en": "Dynamite Maki",
+     "ar": "داينامايت ماكي",
+     "price": "5.800"
+    },
+    {
+     "en": "The 3 Elements",
+     "ar": "ذا ثري ايليمينت",
+     "price": "5.700"
+    },
+    {
+     "en": "All 4 One",
+     "ar": "اول فور ون",
+     "price": "5.950"
+    },
+    {
+     "en": "Dragon Maki",
+     "ar": "دراجون ماكي",
+     "price": "4.950"
+    },
+    {
+     "en": "Mikata Maki",
+     "ar": "ميكاتا ماكي",
+     "price": "5.550"
+    },
+    {
+     "en": "Dana Maki",
+     "ar": "دانه ماكي",
+     "price": "5.550"
+    },
+    {
+     "en": "Roaa Maki",
+     "ar": "رؤي ماكي",
+     "price": "5.400"
+    },
+    {
+     "en": "Ali Maki",
+     "ar": "علي ماكي",
+     "price": "5.450"
+    },
+    {
+     "en": "Nafoos Maki",
+     "ar": "نافوس ماكي",
+     "price": "5.450"
+    },
+    {
+     "en": "Nami Maki",
+     "ar": "نامي ماكي",
+     "price": "5.700"
+    },
+    {
+     "en": "Kicho Maki",
+     "ar": "كيشو ماكي",
+     "price": "6.450"
+    },
+    {
+     "en": "Hi Tuna Maki",
+     "ar": "هاي تونه ماكي",
+     "price": "6.300"
+    },
+    {
+     "en": "Orange County",
+     "ar": "اورنج كاونتي",
+     "price": "5.450"
+    },
+    {
+     "en": "Crab Style Maki",
+     "ar": "كراب ستايل ماكي",
+     "price": "5.600"
+    },
+    {
+     "en": "Monster Maki",
+     "ar": "مونستر ماكي",
+     "price": "6.950"
+    },
+    {
+     "en": "Avocarot Maki",
+     "ar": "أفوكاروت ماكي",
+     "price": "3.550"
+    },
+    {
+     "en": "Goma Maki",
+     "ar": "جوما ماكي",
+     "price": "4.800"
+    },
+    {
+     "en": "Rainbow",
+     "ar": "رينبو",
+     "price": "6.000"
+    },
+    {
+     "en": "MMT",
+     "ar": "ام ام تي",
+     "price": "6.000"
+    },
+    {
+     "en": "Kani Kani",
+     "ar": "كاني كاني",
+     "price": "5.650"
+    },
+    {
+     "en": "Sweet Mame",
+     "ar": "سوييت مامي",
+     "price": "5.150"
+    },
+    {
+     "en": "M & M",
+     "ar": "ام ان ام",
+     "price": "5.150"
+    },
+    {
+     "en": "Dune",
+     "ar": "دوون",
+     "price": "5.150"
+    },
+    {
+     "en": "Reem II",
+     "ar": "ريم 2",
+     "price": "5.500"
+    },
+    {
+     "en": "Mame",
+     "ar": "مامي",
+     "price": "5.300"
+    },
+    {
+     "en": "Nana Maki",
+     "ar": "نانا ماكي",
+     "price": "6.200"
+    },
+    {
+     "en": "Tuna Yasai Maki",
+     "ar": "تونه ياساي ماكي",
+     "price": "7.450"
+    },
+    {
+     "en": "Hashem - Oto Maki",
+     "ar": "هاشيموتو ماكي",
+     "price": "5.500"
+    },
+    {
+     "en": "Special Maki",
+     "ar": "سبيشل ماكي",
+     "price": "5.900"
+    },
+    {
+     "en": "Special Maki II",
+     "ar": "سبيشل ماكي 2",
+     "price": "6.600"
+    },
+    {
+     "en": "Old Sunset Maki",
+     "ar": "صن ست ماكي القديم",
+     "price": "4.600",
+     "hidden": true
+    },
+    {
+     "en": "Volcano",
+     "ar": "فولكينو",
+     "price": "5.850"
+    },
+    {
+     "en": "Ranoon Maki",
+     "ar": "رانون ماكي",
+     "price": "5.650"
+    },
+    {
+     "en": "Reem Maki",
+     "ar": "ريم ماكي",
+     "price": "5.450"
+    },
+    {
+     "en": "Lava II",
+     "ar": "لافا 2",
+     "price": "6.200"
+    },
+    {
+     "en": "El - Dorado",
+     "ar": "ايلديرادو",
+     "price": "5.450"
+    },
+    {
+     "en": "Cocktail Maki",
+     "ar": "كوكتيل ماكي",
+     "price": "5.450"
+    },
+    {
+     "en": "O - Tera Maki",
+     "ar": "اوتيرا ماكي",
+     "price": "5.500"
+    },
+    {
+     "en": "Tombo Maki",
+     "ar": "تومبو ماكي",
+     "price": "5.500"
+    },
+    {
+     "en": "Rio de Janeiro Maki",
+     "ar": "ريو دي جانيرو ماكي",
+     "price": "5.550"
+    },
+    {
+     "en": "Hasson Maki",
+     "ar": "حسون ماكي",
+     "price": "6.100"
+    },
+    {
+     "en": "MAB II",
+     "ar": "ام اي بي 2",
+     "price": "5.500"
+    },
+    {
+     "en": "3 zoz Maki",
+     "ar": "عزوز ماكي",
+     "price": "4.500"
+    },
+    {
+     "en": "Hokkaido Maki",
+     "ar": "هوكايدو ماكي",
+     "price": "5.800"
+    },
+    {
+     "en": "Black Knight",
+     "ar": "بلاك نايت",
+     "price": "5.700"
+    },
+    {
+     "en": "Zain Maki",
+     "ar": "زين ماكي",
+     "price": "5.500"
+    },
+    {
+     "en": "7 oor Maki",
+     "ar": "حور ماكي",
+     "price": "6.450"
+    },
+    {
+     "en": "3 bod Maki",
+     "ar": "عبود ماكي",
+     "price": "5.400"
+    },
+    {
+     "en": "Party Maki",
+     "ar": "بارتي ماكي",
+     "price": "5.800"
+    },
+    {
+     "en": "Tiger Maki",
+     "ar": "تايجر ماكي",
+     "price": "6.700"
+    },
+    {
+     "en": "Greenada Maki",
+     "ar": "جرينادا",
+     "price": "4.950"
+    },
+    {
+     "en": "Crab Avocado Maki",
+     "ar": "كراب افوكادو ماكي",
+     "price": "4.500"
+    },
+    {
+     "en": "Spicy Caliva",
+     "ar": "سبايسي كاليفا",
+     "price": "4.900"
+    },
+    {
+     "en": "Hawaiian",
+     "ar": "هاوايين",
+     "price": "5.100"
+    },
+    {
+     "en": "Nosa Enkai Maki",
+     "ar": "نوسا اينكاي ماكي",
+     "price": "5.400"
+    },
+    {
+     "en": "Tori Maki",
+     "ar": "توري ماكي",
+     "price": "4.500"
+    },
+    {
+     "en": "Fu Ryu Maki",
+     "ar": "فيوري ماكي",
+     "price": "6.450"
+    },
+    {
+     "en": "Tempura Tuna Maki",
+     "ar": "تمبورا تونة ماكي",
+     "price": "8.200"
+    },
+    {
+     "en": "Steak Maki",
+     "ar": "ستيك ماكي",
+     "price": "6.900"
+    },
+    {
+     "en": "Mano - La Maki",
+     "ar": "مانولا ماكي",
+     "price": "7.000"
+    },
+    {
+     "en": "Yellow Tail Maki",
+     "ar": "يلو تيل ماكي",
+     "price": "6.850"
+    },
+    {
+     "en": "O - Toro Maki",
+     "ar": "اوتورو ماكي",
+     "price": "6.900"
+    },
+    {
+     "en": "Old MAB",
+     "ar": "ام اي بي القديم",
+     "price": "5.550",
+     "hidden": true
+    },
+    {
+     "en": "Old Cube",
+     "ar": "كيوب القديم",
+     "price": "5.350",
+     "hidden": true
+    }
+   ]
+  },
+  {
+   "en": "Chinese",
+   "ar": "أطباق صينية",
+   "dishes": [
+    {
+     "en": "Sizzler Plate - Chicken",
+     "ar": "طبق السيزلر",
+     "price": "5.450"
+    },
+    {
+     "en": "Miso New Style",
+     "ar": "ميسو نيو ستايل",
+     "price": null
+    },
+    {
+     "en": "Crispy Sweet & Sour Chicken",
+     "ar": "كريسبي حامض حلو",
+     "price": "5.450"
+    },
+    {
+     "en": "Szechwan County - Chicken",
+     "ar": "سيشوان كاونتي",
+     "price": "5.450"
+    },
+    {
+     "en": "Manchurian Chicken",
+     "ar": "مانشوريان",
+     "price": "5.450"
+    },
+    {
+     "en": "Crispy Lemon Chicken",
+     "ar": "كريسبي بالليمون",
+     "price": "5.450"
+    },
+    {
+     "en": "Kindo-Chicken",
+     "ar": "كيندو",
+     "price": "5.450"
+    },
+    {
+     "en": "Kung Pao - Chicken",
+     "ar": "كنج باو",
+     "price": "5.450"
+    },
+    {
+     "en": "Shanghai Broccoli Beef",
+     "ar": "شانغهاي بروكلي",
+     "price": "6.500"
+    },
+    {
+     "en": "Dragon Of China - Chicken",
+     "ar": "دراجون اف جاينا",
+     "price": "5.450"
+    },
+    {
+     "en": "Spicy Potato Beef (Local)",
+     "ar": "البطاطا الحاره",
+     "price": "6.500"
+    },
+    {
+     "en": "Asparagus Road Beef (Local)",
+     "ar": "اسبيراغوس روود",
+     "price": "6.500"
+    },
+    {
+     "en": "Cream & Mushroom Beef (Local)",
+     "ar": "مشروم بالكريمه",
+     "price": "6.500"
+    },
+    {
+     "en": "Mongolian Beef (Local)",
+     "ar": "مانغوليان",
+     "price": "6.500"
+    },
+    {
+     "en": "The Sweet, The Chilli & The Sour - Chicken",
+     "ar": "الحلو الحار و الحامض",
+     "price": "5.450"
+    },
+    {
+     "en": "Black Pepper Style - Beef (Local)",
+     "ar": "طريقة الفلفل الأسود",
+     "price": "6.500"
+    },
+    {
+     "en": "Green & Chilli - Chicken",
+     "ar": "جرين اند شيلي",
+     "price": "5.450"
+    },
+    {
+     "en": "Crispy Rock - Chicken",
+     "ar": "كريسبي رووك",
+     "price": "5.450"
+    },
+    {
+     "en": "BBQ From The Griddle Beef",
+     "ar": "باربيكيو من الجريدل",
+     "price": "6.500"
+    },
+    {
+     "en": "Oregano Theme - Beef",
+     "ar": "اورجانو ثيم",
+     "price": "6.500"
+    }
+   ]
+  },
+  {
+   "en": "Prawns",
+   "ar": "الروبيان",
+   "dishes": [
+    {
+     "en": "Wonton Prawn",
+     "ar": "وانتون روبيان",
+     "price": "6.000"
+    },
+    {
+     "en": "Grilled Prawn",
+     "ar": "روبيان مشوي",
+     "price": "7.500"
+    },
+    {
+     "en": "Chinese Fried Shrimp",
+     "ar": "روبيان صيني مقلي",
+     "price": "6.500"
+    },
+    {
+     "en": "Creamy Spicy Prawn",
+     "ar": "روبيان مشوي بالكريمه",
+     "price": "6.850"
+    },
+    {
+     "en": "Tokyo Taban Prawn",
+     "ar": "روبيان طوكيو تابان",
+     "price": "7.050"
+    },
+    {
+     "en": "Lotte Prawn",
+     "ar": "روبيان لوتيه",
+     "price": "6.650"
+    },
+    {
+     "en": "Chai Thai Prawn",
+     "ar": "روبيان شاي تاي",
+     "price": "6.900"
+    },
+    {
+     "en": "Spicy Coconut Prawn",
+     "ar": "روبيان بجوز الهند الحار",
+     "price": "6.900"
+    },
+    {
+     "en": "D - Manga Prawn",
+     "ar": "روبيان دي مانجا",
+     "price": "6.900"
+    },
+    {
+     "en": "Prawn Lava",
+     "ar": "روبيان لافا",
+     "price": "6.000"
+    }
+   ]
+  },
+  {
+   "en": "Seafood",
+   "ar": "المأكولات البحرية",
+   "dishes": [
+    {
+     "en": "Chai Thai Baby Hamoor",
+     "ar": "سمك شاي تاي",
+     "price": "6.050"
+    },
+    {
+     "en": "Grilled Salmon",
+     "ar": "سلمون مشوي",
+     "price": "7.150"
+    },
+    {
+     "en": "Alaskan Baked Salmon",
+     "ar": "سلمون بالفرن الاسكا",
+     "price": "5.900"
+    },
+    {
+     "en": "Baked Japanese Lasagna",
+     "ar": "لازانيا يابانيه",
+     "price": "4.450"
+    },
+    {
+     "en": "Sea Salt Sea Bass",
+     "ar": "سي سولت سي باس",
+     "price": "8.900"
+    },
+    {
+     "en": "Grill Salmon Tokyo Style",
+     "ar": "سلمون مشوي على طريقة طوكيو",
+     "price": "7.750"
+    },
+    {
+     "en": "Baked Seafood",
+     "ar": "مأكولات بحريه مشويه",
+     "price": "8.150"
+    },
+    {
+     "en": "Black Pepper Cod",
+     "ar": "سمك الكود المشوي بالفلفل",
+     "price": "11.250"
+    },
+    {
+     "en": "Miso Black Cod",
+     "ar": "سمك الكود بالميسو",
+     "price": "11.250"
+    },
+    {
+     "en": "Creamy Lobster",
+     "ar": "لوبستر بالكريمه",
+     "price": "16.200"
+    },
+    {
+     "en": "Lobster & Mushroom",
+     "ar": "لوبستر بالمشروم",
+     "price": "16.200"
+    }
+   ]
+  },
+  {
+   "en": "Teriyaki",
+   "ar": "ترياكي",
+   "dishes": [
+    {
+     "en": "Chicken Teriyaki",
+     "ar": "دجاج ترياكي",
+     "price": "5.850"
+    },
+    {
+     "en": "Lamb Teriyaki",
+     "ar": "لحم غنم ترياكي",
+     "price": "7.200"
+    },
+    {
+     "en": "Beef Teriyaki",
+     "ar": "لحم بقر محلي ترياكي",
+     "price": "7.450"
+    },
+    {
+     "en": "Angus Beef Teriyaki",
+     "ar": "لحم بقر انجوس ترياكي",
+     "price": "11.800"
+    },
+    {
+     "en": "Wagyu Beef Teriyaki",
+     "ar": "لحم بقر واجيو ترياكي",
+     "price": "17.300"
+    },
+    {
+     "en": "Kiwami Ribeye 9 + Teriyaki",
+     "ar": "لحم بقر ريب اي كيوامي ترياكي",
+     "price": "23.800"
+    },
+    {
+     "en": "Kiwami Tenderloin 9 + Teriyaki",
+     "ar": "لحم بقر تندرلوين كيوامي ترياكي",
+     "price": "25.550"
+    },
+    {
+     "en": "Lamb Chop Local",
+     "ar": "لحم غنم ريش",
+     "price": "6.950"
+    },
+    {
+     "en": "Lobster Teriyaki",
+     "ar": "لوبستر ترياكي",
+     "price": "16.200"
+    },
+    {
+     "en": "Salmon Teriyaki",
+     "ar": "سالمون ترياكي",
+     "price": "7.650"
+    },
+    {
+     "en": "Baby Hamoor Teriyaki",
+     "ar": "سمك ترياكي",
+     "price": "6.050"
+    },
+    {
+     "en": "Prawn Teriyaki",
+     "ar": "روبيان ترياكي",
+     "price": "7.900"
+    },
+    {
+     "en": "Black Cod Teriyaki",
+     "ar": "سمك الكود ترياكي",
+     "price": "11.250"
+    },
+    {
+     "en": "Tuna Teriyaki",
+     "ar": "تونه ترياكي",
+     "price": "9.750"
+    },
+    {
+     "en": "Scallop Teriyaki",
+     "ar": "سكالوب ترياكي",
+     "price": "7.750"
+    },
+    {
+     "en": "K.Kareyakik",
+     "ar": "كاري ياكي",
+     "price": null,
+     "hidden": true
+    },
+    {
+     "en": "Mix Teriyaki 2",
+     "ar": "ترياكي مشكل",
+     "price": null
+    }
+   ]
+  },
+  {
+   "en": "Teppanyaki",
+   "ar": "تيبانياكي",
+   "dishes": [
+    {
+     "en": "Beef Brisket Smoked",
+     "ar": "لحم بريسكت مدخن",
+     "price": "8.300"
+    },
+    {
+     "en": "Beef Pastrami",
+     "ar": "بسطرمة لحم بقري",
+     "price": "7.950"
+    },
+    {
+     "en": "Chicken Teppanyaki",
+     "ar": "دجاج تيبانياكي",
+     "price": "5.850"
+    },
+    {
+     "en": "Lamb Teppanyaki",
+     "ar": "لحم غنم تيبانياكي",
+     "price": "7.150"
+    },
+    {
+     "en": "Beef Teppanyaki",
+     "ar": "لحم بقر محلي تيبانياكي",
+     "price": "7.500"
+    },
+    {
+     "en": "Angus Beef Teppanyaki",
+     "ar": "لحم بقر انجوس تيبانياكي",
+     "price": "11.800"
+    },
+    {
+     "en": "Wagyu Beef Teppanyaki",
+     "ar": "لحم بقر واجيو تيبانياكي",
+     "price": "17.250"
+    },
+    {
+     "en": "Kiwami Ribeye 9 + Teppanyaki",
+     "ar": "لحم بقر ريب اي كيوامي تيبانياكي",
+     "price": "23.750"
+    },
+    {
+     "en": "Salmon Teppanyaki",
+     "ar": "سالمون تيبانياكي",
+     "price": "7.650"
+    },
+    {
+     "en": "Kiwami Tenderloin 9 + Teppanyaki",
+     "ar": "لحم بقر تندرلوين كيوامي تيبانياكي",
+     "price": "25.500"
+    },
+    {
+     "en": "Prawn Teppanyaki",
+     "ar": "روبيان تيبانياكي",
+     "price": "7.900"
+    },
+    {
+     "en": "Lobster Teppanyaki",
+     "ar": "لوبستر تيبانياكي",
+     "price": "16.200"
+    },
+    {
+     "en": "Baby Hamoor Teppanyaki",
+     "ar": "سمك تيبانياكي",
+     "price": "6.050"
+    },
+    {
+     "en": "Black Cod Teppanyaki",
+     "ar": "سمك الكود تيبانياكي",
+     "price": "11.250"
+    },
+    {
+     "en": "Tuna Teppanyaki",
+     "ar": "تونه تيبانياكي",
+     "price": null
+    },
+    {
+     "en": "Scallop Teppanyaki",
+     "ar": "سكالوب تيبانياكي",
+     "price": "7.750"
+    },
+    {
+     "en": "Robata",
+     "ar": "روباتا",
+     "price": null
+    },
+    {
+     "en": "Kareyaki",
+     "ar": "كاري ياكي",
+     "price": null
+    },
+    {
+     "en": "Mix Teppanyaki 2",
+     "ar": "تيبانياكي مشكل",
+     "price": null
+    },
+    {
+     "en": "Old Veggei Teppanyaki",
+     "ar": "تيبانياكي الخضار القديم",
+     "price": "3.650",
+     "hidden": true
+    }
+   ]
+  },
+  {
+   "en": "Grill",
+   "ar": "المشاوي",
+   "dishes": [
+    {
+     "en": "Chicken Steak",
+     "ar": "دجاج ستيك",
+     "price": "4.200"
+    },
+    {
+     "en": "Boneless Fried Chicken",
+     "ar": "دجاج مقلي",
+     "price": "4.200"
+    },
+    {
+     "en": "Chicken Shashlik",
+     "ar": "دجاج شاسليك",
+     "price": "4.450"
+    },
+    {
+     "en": "Tenderloin Steak",
+     "ar": "ستيك تينديرلوين",
+     "price": "4.950"
+    },
+    {
+     "en": "Seared Steak",
+     "ar": "ستيك سيرد",
+     "price": "5.450"
+    },
+    {
+     "en": "Shallot Steak",
+     "ar": "شالوت ستيك",
+     "price": "4.950"
+    }
+   ]
+  },
+  {
+   "en": "Noodles & Ramen",
+   "ar": "نودلز ورامن",
+   "dishes": [
+    {
+     "en": "Chinese Fried Noodles - Chicken",
+     "ar": "نودلز مقلي صيني",
+     "price": "3.300"
+    },
+    {
+     "en": "Japanese Fried Noodles - Shrimp",
+     "ar": "نودلز اودون مقلي ياباني",
+     "price": "3.750"
+    },
+    {
+     "en": "Chowmein",
+     "ar": "نودلز شومين",
+     "price": null
+    },
+    {
+     "en": "Chopsuey",
+     "ar": "نودلز شوبسوي",
+     "price": null
+    },
+    {
+     "en": "Soba Noodles - Chicken",
+     "ar": "نودلز سوبا",
+     "price": "3.300"
+    },
+    {
+     "en": "Udon Chizu Noodles",
+     "ar": "اودين شيزو نودلز",
+     "price": "3.300"
+    },
+    {
+     "en": "Singapore Noodles - Chicken",
+     "ar": "نودلز سينغافوري",
+     "price": "3.300"
+    },
+    {
+     "en": "Spicy Thai Noodles - Shrimp",
+     "ar": "نودلز تاي بالفلفل",
+     "price": "3.750"
+    },
+    {
+     "en": "Brown Soba Noodles - Beef",
+     "ar": "نودلز السوبا البني",
+     "price": "3.650"
+    },
+    {
+     "en": "Miso Ramen",
+     "ar": "ميسو رامين",
+     "price": "4.000"
+    },
+    {
+     "en": "Ramen Shoyu Japanese",
+     "ar": "رامين شويو ياباني",
+     "price": "4.000"
+    },
+    {
+     "en": "Ramen Chicken Curry",
+     "ar": "كاري دجاج الرامن",
+     "price": "4.200"
+    },
+    {
+     "en": "Shrimp Ramen",
+     "ar": "رامن الجمبري",
+     "price": "4.000"
+    },
+    {
+     "en": "Ramen Cheese",
+     "ar": "جبنة الرامن",
+     "price": "5.000"
+    },
+    {
+     "en": "Dumpling Soup",
+     "ar": "حساء الزلابية",
+     "price": "3.200"
+    },
+    {
+     "en": "Creamy Ramen",
+     "ar": "رامن كريمي",
+     "price": "4.300"
+    }
+   ]
+  },
+  {
+   "en": "Rice",
+   "ar": "الأرز",
+   "dishes": [
+    {
+     "en": "Chinese Fry Rice - Chicken",
+     "ar": "أرز مقلي صيني",
+     "price": "3.250"
+    },
+    {
+     "en": "Japanese Fry Rice - Beef",
+     "ar": "أرز مقلي ياباني",
+     "price": "3.600"
+    },
+    {
+     "en": "Chinese Garlic Rice - Plain",
+     "ar": "أرز صيني بالثوم",
+     "price": "2.400"
+    },
+    {
+     "en": "Japanese Garlic Rice - Plain",
+     "ar": "أرز ياباني بالثوم",
+     "price": "2.400"
+    },
+    {
+     "en": "Chinese Steam Rice",
+     "ar": "أرز بالبخار",
+     "price": "1.900"
+    },
+    {
+     "en": "Japanese Steam Rice",
+     "ar": "أرز بالبخار",
+     "price": "1.900"
+    },
+    {
+     "en": "Hibachi Rice - Salmon",
+     "ar": "أرز هيباتشي",
+     "price": "3.750"
+    },
+    {
+     "en": "Wok Rice - Chicken",
+     "ar": "أرز ووك",
+     "price": null
+    },
+    {
+     "en": "Pineapple Rice - Beef",
+     "ar": "أرز بالأناناس",
+     "price": "4.500"
+    },
+    {
+     "en": "Thai Rice - Shrimp",
+     "ar": "أرز تايلندي",
+     "price": "3.900"
+    },
+    {
+     "en": "Chicken Katsu Curry",
+     "ar": "دجاج كاتسو كاري",
+     "price": "3.500"
+    },
+    {
+     "en": "Shrimp Katsu Curry",
+     "ar": "روبيان كاتسو كاري",
+     "price": "4.750"
+    },
+    {
+     "en": "Forbidden Rice",
+     "ar": "أرز فوربيدن",
+     "price": null
+    }
+   ]
+  },
+  {
+   "en": "Desserts",
+   "ar": "الحلويات",
+   "dishes": [
+    {
+     "en": "One Scoop Ice Cream",
+     "ar": "سكوب آيس كريم واحد",
+     "price": "1.250"
+    },
+    {
+     "en": "Japanese Crepe",
+     "ar": "كريب ياباني",
+     "price": "3.550"
+    },
+    {
+     "en": "Berry Choco",
+     "ar": "بيري بالشوكولاته",
+     "price": "3.800"
+    },
+    {
+     "en": "Le Cube",
+     "ar": "لي كيوب",
+     "price": "3.550"
+    },
+    {
+     "en": "Choco & Green",
+     "ar": "شوكو جريين",
+     "price": "3.850"
+    },
+    {
+     "en": "Kinomi Ice Cream",
+     "ar": "كينومي ايس كريم",
+     "price": "3.000"
+    },
+    {
+     "en": "Fried Ice Cream",
+     "ar": "ايس كريم مقلي",
+     "price": "2.800"
+    },
+    {
+     "en": "Green Tea Ice Cream",
+     "ar": "ايس كريم الشاي الأخضر",
+     "price": "2.300"
+    },
+    {
+     "en": "Crispy Cheese Cake",
+     "ar": "كريسبي تشيز كيك",
+     "price": "3.300"
+    },
+    {
+     "en": "Green Tea Cheese Cake",
+     "ar": "تشيز كيك الشاي الأخضر",
+     "price": "3.000"
+    },
+    {
+     "en": "Green Tea Tiramisu",
+     "ar": "تيراميسو الشاي الأخضر",
+     "price": "3.200"
+    },
+    {
+     "en": "Chocolate Mousse",
+     "ar": "موس الشوكولاته",
+     "price": "2.750"
+    },
+    {
+     "en": "Chocolate Fondant",
+     "ar": "شوكولاتة فوندانت",
+     "price": "3.350"
+    }
+   ]
+  },
+  {
+   "en": "Drinks",
+   "ar": "المشروبات",
+   "dishes": [
+    {
+     "en": "Mango Spritzer",
+     "ar": "مانجو سبرِتزر",
+     "price": "2.300"
+    },
+    {
+     "en": "Green Chili Bomb",
+     "ar": "جرين تشيلي بومب",
+     "price": "2.300"
+    },
+    {
+     "en": "Ginger Refresher",
+     "ar": "جنجريل ريفريشر",
+     "price": "2.300"
+    },
+    {
+     "en": "Deep Sea",
+     "ar": "ديب سي",
+     "price": "2.300"
+    },
+    {
+     "en": "Coconut Sunrise",
+     "ar": "كوكونت سنرايز",
+     "price": "2.300"
+    },
+    {
+     "en": "Strawberries Mojito",
+     "ar": "موهيتو الفراولة",
+     "price": "2.300"
+    },
+    {
+     "en": "O ' Berry",
+     "ar": "أو بيري",
+     "price": "2.300"
+    },
+    {
+     "en": "Sora Iro Blue Sky",
+     "ar": "بلو سكاي",
+     "price": "2.150"
+    },
+    {
+     "en": "Cranberry Akai Red",
+     "ar": "كرانبيري اكاي",
+     "price": "2.150"
+    },
+    {
+     "en": "Mojito",
+     "ar": "موهيتو",
+     "price": "2.300"
+    },
+    {
+     "en": "Mojito II",
+     "ar": "موهيتو 2",
+     "price": "2.300"
+    },
+    {
+     "en": "Coriander Lime",
+     "ar": "كوريندر لايم",
+     "price": "2.150"
+    },
+    {
+     "en": "Bloody Lady",
+     "ar": "بلودي ليدي",
+     "price": "2.400"
+    },
+    {
+     "en": "Pineapple Hinata Sunshine",
+     "ar": "اناناس هيناتا",
+     "price": "2.150"
+    },
+    {
+     "en": "Juice",
+     "ar": "عصير طازج",
+     "price": "2.000"
+    },
+    {
+     "en": "Ice Tea",
+     "ar": "شاي مثلج",
+     "price": "1.950"
+    },
+    {
+     "en": "Ginger Ale",
+     "ar": "جنجر ال",
+     "price": "1.550"
+    },
+    {
+     "en": "Perrier",
+     "ar": "بيرييه",
+     "price": "1.100"
+    },
+    {
+     "en": "Soft Drinks",
+     "ar": "مشروبات غازيه",
+     "price": "1.000"
+    },
+    {
+     "en": "Soft Drinks 2 go",
+     "ar": "مشروبات غازية",
+     "price": "0.250"
+    },
+    {
+     "en": "Mineral Water",
+     "ar": "مياه معدنيه",
+     "price": null
+    },
+    {
+     "en": "Green Hot Tea",
+     "ar": "شاي أخضر",
+     "price": "0.750"
+    }
+   ]
+  }
+ ]
+}

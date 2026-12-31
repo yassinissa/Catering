@@ -31,6 +31,17 @@ def _rate_limited(ip, scope='booking-rate'):
     return False
 
 
+def _package_label(package_id):
+    """Name and price of the chosen package. A package hidden since the page was opened never blocks a booking."""
+    from content.models import MenuPackage
+    if isinstance(package_id, bool) or not isinstance(package_id, int):
+        return ''
+    package = MenuPackage.objects.filter(pk=package_id, is_active=True).first() if 0 < package_id < 2**63 else None
+    if not package:
+        return ''
+    return package.name_en + (f' ({package.price} KD per guest)' if package.price is not None else '')
+
+
 def _notify(booking):
     if not settings.BOOKING_NOTIFY_EMAILS:
         return
@@ -41,6 +52,7 @@ def _notify(booking):
         f'Guests: {booking.guests}',
         f'Service: {C.label(C.SERVICE_STYLES, booking.service_style)}',
         f'Cuisines: {booking.cuisines_display}',
+        f'Menu package: {booking.menu_package or "—"}',
         f'Budget: {C.label(C.BUDGETS, booking.budget)}',
         f'Venue: {C.label(C.VENUES, booking.venue_type)}, {booking.area}, {C.label(C.GOVERNORATES, booking.governorate)}',
         f'Indoor / outdoor: {C.label(C.SETTINGS, booking.setting) or "—"}',
@@ -92,6 +104,7 @@ def create_booking(request):
 
     booking = form.save(commit=False)
     booking.ip_address = ip
+    booking.menu_package = _package_label(payload.get('package'))
     booking.save()
     log.info('New booking %s (%s, %s guests)', booking.reference, booking.event_type, booking.guests)
     _notify(booking)

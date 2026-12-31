@@ -7,8 +7,8 @@ from django.urls import reverse
 from django.utils.html import format_html
 
 from .models import (
-    Branch, Brand, Cuisine, Dish, EventType, OfferItem, RamadanPackage, Reel, Service, SiteSettings, SiteText, SocialLink,
-    admin_url,
+    Branch, Brand, Cuisine, Dish, EventType, MenuCategory, MenuDish, MenuPackage, OfferItem, PackageSection, RamadanPackage, Reel,
+    Service, SiteSettings, SiteText, SocialLink, admin_url,
 )
 
 THUMB = 'height:{h}px;width:auto;max-width:{w}px;border-radius:8px;object-fit:cover;background:#ddd;display:block'
@@ -110,6 +110,9 @@ TEXT_NAMES = {
     'hotline': 'Hotline label', 'follow': 'Instagram link', 'badgeNum': 'Round badge, number', 'badgeText': 'Round badge, word',
     'menu': 'Menu button', 'close': 'Close button', 'book': '"Book" button',
     'cakesTitle': 'Cakes heading', 'cakeTag': 'Label on each cake', 'drinksTitle': 'Drinks heading',
+    'perGuest': '"per guest" label', 'from': '"from" label', 'onRequest': 'Shown when a package has no price',
+    'liveNote': 'Note under Live BBQ & stations', 'wnrNote': 'Note under Wok n Roll', 'fullTitle': 'Full menu heading',
+    'fullLead': 'Full menu paragraph', 'fullOpen': 'Full menu button',
     'openLabel': 'Pre-orders label', 'open': 'Pre-orders date', 'launchLabel': 'Launch label', 'launch': 'Launch date',
 }
 LIST_NAMES = {'pillars': 'Highlight', 'steps': 'Step'}
@@ -270,6 +273,68 @@ class RamadanPackageAdmin(UploadsAdmin):
     @admin.display(description='Current photo')
     def preview_large(self, obj):
         return thumb(admin_url(obj.image, obj.image_builtin), 160, 280) if obj.pk else '—'
+
+
+class PackageSectionInline(admin.StackedInline):
+    model = PackageSection
+    extra = 0
+    fields = (('title_en', 'title_ar'), ('items_en', 'items_ar'), 'order')
+
+
+@admin.register(MenuPackage)
+class MenuPackageAdmin(UploadsAdmin):
+    list_display = ('preview', 'name_en', 'group', 'price', 'order', 'is_active')
+    list_editable = ('price', 'order', 'is_active')
+    list_display_links = ('preview', 'name_en')
+    list_filter = ('group',)
+    readonly_fields = ('preview_large',)
+    fields = (
+        'group', ('name_en', 'name_ar'), ('text_en', 'text_ar'), 'price', ('serves', 'min_guests'),
+        ('equipment_en', 'equipment_ar'), 'cuisine', 'preview_large', 'image', 'order', 'is_active',
+    )
+    inlines = (PackageSectionInline,)
+
+    @admin.display(description='Photo')
+    def preview(self, obj):
+        return thumb(admin_url(obj.image))
+
+    @admin.display(description='Current photo')
+    def preview_large(self, obj):
+        return thumb(admin_url(obj.image), 160, 280)
+
+
+@admin.register(MenuCategory)
+class MenuCategoryAdmin(admin.ModelAdmin):
+    list_display = ('name_en', 'name_ar', 'dish_count', 'order', 'is_active')
+    list_editable = ('order', 'is_active')
+    fields = ('name_en', 'name_ar', 'order', 'is_active')
+
+    def get_queryset(self, request):
+        return super().get_queryset(request).annotate(n_dishes=models.Count('dishes'))
+
+    @admin.display(description='Dishes')
+    def dish_count(self, obj):
+        return obj.n_dishes
+
+
+@admin.register(MenuDish)
+class MenuDishAdmin(UploadsAdmin):
+    list_display = ('preview', 'name_en', 'name_ar', 'category', 'price', 'order', 'is_active')
+    list_editable = ('price', 'order', 'is_active')
+    list_display_links = ('preview', 'name_en')
+    list_filter = ('category', 'is_active')
+    list_select_related = ('category',)
+    search_fields = ('name_en', 'name_ar')
+    readonly_fields = ('preview_large',)
+    fields = ('category', 'name_en', 'name_ar', 'price', 'preview_large', 'image', 'order', 'is_active')
+
+    @admin.display(description='Photo')
+    def preview(self, obj):
+        return thumb(admin_url(obj.image, obj.image_builtin))
+
+    @admin.display(description='Current photo')
+    def preview_large(self, obj):
+        return thumb(admin_url(obj.image, obj.image_builtin), 160, 280)
 
 
 @admin.register(OfferItem)

@@ -5,7 +5,7 @@ import { useLang } from '../lib/i18n.jsx'
 import { useBooking } from '../lib/booking.jsx'
 import { useContent } from '../lib/content.jsx'
 
-export const NAV = ['about', 'cuisines', 'services', 'events', 'ramadan', 'locations']
+export const NAV = ['about', 'cuisines', 'services', 'menus', 'events', 'ramadan', 'locations']
 
 function LangButton() {
   const { t, toggle, lang } = useLang()
@@ -18,7 +18,9 @@ function LangButton() {
 
 export default function Header() {
   const { t } = useLang()
-  const { logo } = useContent()
+  const { logo, packages, hasFullMenu } = useContent()
+  const hasMenus = packages.length > 0 || hasFullMenu
+  const nav = NAV.filter((id) => id !== 'menus' || hasMenus)
   const { requestBooking } = useBooking()
   const [solid, setSolid] = useState(false)
   const [open, setOpen] = useState(false)
@@ -53,7 +55,7 @@ export default function Header() {
     )
     els.forEach((el) => io.observe(el))
     return () => io.disconnect()
-  }, [])
+  }, [hasMenus])
 
   // mobile menu: lock scroll, close on Escape, manage focus
   useEffect(() => {
@@ -80,7 +82,7 @@ export default function Header() {
             <img src={logo} alt="Green Hills" width="114" height="40" />
           </a>
           <nav className="nav-links" aria-label="Main">
-            {NAV.map((id) => (
+            {nav.map((id) => (
               <a key={id} href={`#${id}`} className={active === id ? 'is-active' : undefined} aria-current={active === id ? 'true' : undefined}>
                 {t.nav[id]}
               </a>
@@ -126,7 +128,7 @@ export default function Header() {
               </button>
             </div>
             <nav aria-label="Main">
-              {NAV.map((id, i) => (
+              {nav.map((id, i) => (
                 <motion.a
                   key={id}
                   href={`#${id}`}

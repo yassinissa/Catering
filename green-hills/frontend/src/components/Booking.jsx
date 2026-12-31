@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { AlertCircle, ArrowLeft, ArrowRight, Check, Minus, Pencil, Plus } from 'lucide-react'
+import { AlertCircle, ArrowLeft, ArrowRight, Check, Minus, Pencil, Plus, X } from 'lucide-react'
 import { useLang } from '../lib/i18n.jsx'
 import { useBooking } from '../lib/booking.jsx'
 import { useContent } from '../lib/content.jsx'
@@ -18,6 +18,7 @@ const UNSURE = { id: 'unsure', icon: 'buffet', name: { en: 'Help me choose', ar:
 
 const EMPTY = {
   eventType: '', date: '', time: '', guests: 50, service: '', cuisines: [], budget: '',
+  package: null, // { id, name } of a package chosen in the Menus section
   venueType: '', setting: '', governorate: '', area: '', address: '', extras: [],
   name: '', phone: '', email: '', company: '', contactMethod: 'whatsapp', notes: '', consent: false,
   website: '', // honeypot: real people never see or fill this
@@ -181,10 +182,12 @@ function SelectField({ name, label, value, onChange, options, error, L, placehol
 export default function Booking() {
   const { t, L, lang, isRTL } = useLang()
   const { prefill } = useBooking()
-  const { cuisines: CUISINES, events: EVENTS, services } = useContent()
+  const { cuisines: CUISINES, events: EVENTS, services, packages } = useContent()
   const SERVICE_OPTIONS = useMemo(() => [...services, UNSURE], [services])
   const b = t.book
   const [form, setForm] = useState(loadDraft)
+  // a saved draft may hold a package that has since been hidden in the admin
+  const chosen = packages.find((p) => p.id === form.package?.id)
   const [step, setStep] = useState(0)
   const [dir, setDir] = useState(1)
   const [errors, setErrors] = useState({})
@@ -216,11 +219,13 @@ export default function Booking() {
     setForm((f) => ({
       ...f,
       eventType: prefill.eventType || f.eventType,
+      service: prefill.service && services.some((s) => s.id === prefill.service) ? prefill.service : f.service,
+      package: prefill.package || f.package,
       cuisines: prefill.cuisine && !f.cuisines.includes(prefill.cuisine) ? [...f.cuisines, prefill.cuisine] : f.cuisines,
     }))
     setErrors({})
     if (status === 'done') { setStatus('idle'); setReference('') }
-    if (prefill.eventType || prefill.cuisine) { setDir(-1); setStep(0) }
+    if (prefill.eventType || prefill.cuisine || prefill.package) { setDir(-1); setStep(0) }
   }, [prefill]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // after changing step: bring the card into view on phones and move focus to the step heading
@@ -276,6 +281,7 @@ export default function Booking() {
         guests: Number(form.guests),
         service_style: form.service,
         cuisines: form.cuisines,
+        package: chosen ? chosen.id : null,
         budget: form.budget,
         venue_type: form.venueType,
         setting: form.setting,
@@ -409,6 +415,15 @@ export default function Booking() {
 
                     {step === 0 && (
                       <div className="form-step">
+                        {chosen && (
+                          <div className="chosen-package">
+                            <span><small>{b.f.package}</small><b>{L(chosen.name)}</b></span>
+                            <button type="button" onClick={() => set('package')(null)}>
+                              <X size={16} aria-hidden="true" />
+                              {b.f.removePackage}
+                            </button>
+                          </div>
+                        )}
                         <ChoiceGroup name="eventType" legend={b.f.eventType} options={EVENTS} value={form.eventType} onChange={set('eventType')} error={errMsg('eventType')} cards L={L} />
                         <div className="field-row field-row--3">
                           <TextField name="date" label={b.f.date} type="date" min={minDate} value={form.date} onChange={set('date')} error={errMsg('date')} />
@@ -510,6 +525,7 @@ export default function Booking() {
                               [b.f.guests, `${Number(form.guests).toLocaleString(lang === 'ar' ? 'ar-KW' : 'en')} ${b.guestsUnit}`],
                               [b.f.service, label(SERVICE_OPTIONS, form.service)],
                               [b.f.cuisines, form.cuisines.map((c) => label(CUISINES, c)).join(lang === 'ar' ? '، ' : ', ')],
+                              ...(chosen ? [[b.f.package, L(chosen.name)]] : []),
                               [b.f.budget, form.budget ? label(BUDGETS, form.budget) : '—'],
                             ],
                           },

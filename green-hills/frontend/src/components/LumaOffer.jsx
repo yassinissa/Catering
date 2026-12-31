@@ -1,18 +1,9 @@
 import { ArrowRight } from 'lucide-react'
 import { useLang } from '../lib/i18n.jsx'
 import { useContent } from '../lib/content.jsx'
+import { formatPrice } from '../lib/price.js'
 import Reveal from './Reveal.jsx'
 import { rich } from '../lib/rich.jsx'
-
-const ARABIC_DIGITS = '٠١٢٣٤٥٦٧٨٩'
-
-/** Kuwaiti dinars keep three decimals: 18.000 KD / ١٨٫٠٠٠ د.ك */
-function formatPrice(price, currency, lang) {
-  const amount = lang === 'ar'
-    ? price.replace(/\d/g, (d) => ARABIC_DIGITS[d]).replace('.', '٫')
-    : price
-  return `${amount} ${currency}`
-}
 
 export default function LumaOffer() {
   const { t, L, lang } = useLang()

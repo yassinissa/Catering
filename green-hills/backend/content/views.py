@@ -5,7 +5,7 @@ from django.http import JsonResponse
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET
 
-from .api import site_content
+from .api import full_menu, site_content
 
 log = logging.getLogger('bookings')
 
@@ -14,6 +14,12 @@ log = logging.getLogger('bookings')
 @require_GET
 def content(request):
     return JsonResponse(site_content(), json_dumps_params={'ensure_ascii': False})
+
+
+@never_cache
+@require_GET
+def menu(request):
+    return JsonResponse(full_menu(), json_dumps_params={'ensure_ascii': False})
 
 
 def content_script():
