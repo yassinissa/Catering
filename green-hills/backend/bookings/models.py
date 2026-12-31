@@ -24,6 +24,7 @@ class Booking(models.Model):
     guests = models.PositiveIntegerField()
     service_style = models.CharField(max_length=20, choices=C.SERVICE_STYLES)
     cuisines = models.JSONField(default=list)
+    menu_package = models.CharField(max_length=140, blank=True, help_text='The package the customer chose on the website, with its price that day.')
     budget = models.CharField(max_length=10, choices=C.BUDGETS, blank=True)
 
     # Venue

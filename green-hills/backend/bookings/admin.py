@@ -37,7 +37,7 @@ class BookingAdmin(admin.ModelAdmin):
     actions = ('mark_contacted', 'mark_quoted', 'mark_confirmed', 'mark_completed', 'mark_cancelled', 'export_csv')
     fieldsets = (
         ('Status', {'fields': ('reference', 'status', 'internal_notes')}),
-        ('Event', {'fields': ('event_type', 'event_date', 'start_time', 'guests', 'service_style', 'cuisines', 'cuisines_display', 'budget')}),
+        ('Event', {'fields': ('event_type', 'event_date', 'start_time', 'guests', 'service_style', 'cuisines', 'cuisines_display', 'menu_package', 'budget')}),
         ('Venue', {'fields': ('venue_type', 'setting', 'governorate', 'area', 'address', 'extras', 'extras_display')}),
         ('Customer', {'fields': ('full_name', 'phone', 'whatsapp_link', 'email', 'company', 'contact_method', 'notes', 'language')}),
         ('System', {'classes': ('collapse',), 'fields': ('created_at', 'updated_at', 'ip_address')}),
@@ -97,14 +97,14 @@ class BookingAdmin(admin.ModelAdmin):
         w = csv.writer(resp)
         w.writerow([
             'Reference', 'Status', 'Created', 'Event type', 'Event date', 'Start time', 'Guests', 'Service', 'Cuisines',
-            'Budget', 'Venue', 'Indoor / outdoor', 'Governorate', 'Area', 'Address', 'Also needed', 'Name', 'Phone', 'Email', 'Company',
+            'Menu package', 'Budget', 'Venue', 'Indoor / outdoor', 'Governorate', 'Area', 'Address', 'Also needed', 'Name', 'Phone', 'Email', 'Company',
             'Contact by', 'Notes', 'Team notes',
         ])
         for b in queryset:
             w.writerow([
                 b.reference, b.get_status_display(), b.created_at.strftime('%Y-%m-%d %H:%M'), b.get_event_type_display(),
                 b.event_date, b.start_time or '', b.guests, b.get_service_style_display(), b.cuisines_display,
-                b.get_budget_display(), b.get_venue_type_display(), b.get_setting_display(), b.get_governorate_display(), b.area, b.address,
+                b.menu_package, b.get_budget_display(), b.get_venue_type_display(), b.get_setting_display(), b.get_governorate_display(), b.area, b.address,
                 b.extras_display, b.full_name, b.phone, b.email, b.company, b.get_contact_method_display(), b.notes,
                 b.internal_notes,
             ])

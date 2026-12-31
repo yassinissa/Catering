@@ -127,6 +127,7 @@ class SiteText(models.Model):
         ('about', 'Who we are'),
         ('cuisines', 'Cuisines'),
         ('services', 'Services'),
+        ('menus', 'Menus & packages'),
         ('events', 'Events'),
         ('ramadan', 'Ramadan'),
         ('offer', 'Luma Ramadan offer'),
@@ -298,6 +299,88 @@ class RamadanPackage(Ordered):
             raise ValidationError({'image': 'Upload a photo.'})
 
 
+class MenuPackage(Ordered):
+    """A priced catering package: a live station or a Wok n Roll set menu. The website shows them in "Menus"."""
+    LIVE, WNR = 'live', 'wnr'
+    GROUPS = [(LIVE, 'Live BBQ & stations'), (WNR, 'Wok n Roll')]
+
+    group = models.CharField('shown under', max_length=10, choices=GROUPS)
+    name_en = models.CharField('name (English)', max_length=80)
+    name_ar = models.CharField('name (Arabic)', max_length=80)
+    text_en = models.CharField('short description (English)', max_length=200, blank=True)
+    text_ar = models.CharField('short description (Arabic)', max_length=200, blank=True)
+    price = models.DecimalField(
+        'price per guest (KD)', max_digits=7, decimal_places=3, null=True, blank=True, validators=[MinValueValidator(0)],
+        help_text='Empty = "Price on request".',
+    )
+    serves = models.PositiveIntegerField('quantities are for (guests)', default=20)
+    min_guests = models.PositiveIntegerField('minimum guests', null=True, blank=True, help_text='Empty = not shown.')
+    equipment_en = models.CharField('equipment we bring (English)', max_length=200, blank=True)
+    equipment_ar = models.CharField('equipment we bring (Arabic)', max_length=200, blank=True)
+    cuisine = models.ForeignKey(
+        Cuisine, on_delete=models.SET_NULL, null=True, blank=True, related_name='+',
+        help_text='Ticked for the customer in the booking form when they choose this package.',
+    )
+    image = image_field('menus', 'Optional. Landscape, about 1400px wide. Without one, the package shows as text only.')
+
+    class Meta:
+        ordering = ['group', 'order', 'id']
+        verbose_name = 'menu package'
+
+    def __str__(self):
+        return self.name_en
+
+
+class PackageSection(models.Model):
+    package = models.ForeignKey(MenuPackage, on_delete=models.CASCADE, related_name='sections')
+    title_en = models.CharField('heading (English)', max_length=80)
+    title_ar = models.CharField('heading (Arabic)', max_length=80)
+    items_en = models.TextField('items (English)', help_text='One item per line.')
+    items_ar = models.TextField('items (Arabic)', help_text='One item per line, in the same order.')
+    order = models.PositiveIntegerField('position', default=0)
+
+    class Meta:
+        ordering = ['order', 'id']
+        verbose_name = 'section'
+        verbose_name_plural = 'what is included'
+
+    def __str__(self):
+        return self.title_en
+
+
+class MenuCategory(Ordered):
+    """A heading of the full Wok n Roll catering menu."""
+    name_en = models.CharField('name (English)', max_length=60)
+    name_ar = models.CharField('name (Arabic)', max_length=60)
+
+    class Meta(Ordered.Meta):
+        verbose_name = 'Wok n Roll menu category'
+        verbose_name_plural = 'Wok n Roll menu categories'
+
+    def __str__(self):
+        return self.name_en
+
+
+class MenuDish(Ordered):
+    category = models.ForeignKey(MenuCategory, on_delete=models.CASCADE, related_name='dishes')
+    name_en = models.CharField('dish (English)', max_length=100)
+    name_ar = models.CharField('dish (Arabic)', max_length=100)
+    price = models.DecimalField(
+        'price (KD)', max_digits=7, decimal_places=3, null=True, blank=True, validators=[MinValueValidator(0)],
+        help_text='Empty = no price shown.',
+    )
+    image = image_field('dishes', 'Optional. Square or landscape, about 900px wide. Also shown in the packages that include this dish.')
+    image_builtin = builtin_field()
+
+    class Meta:
+        ordering = ['category__order', 'category_id', 'order', 'id']
+        verbose_name = 'Wok n Roll dish'
+        verbose_name_plural = 'Wok n Roll dishes'
+
+    def __str__(self):
+        return self.name_en
+
+
 class OfferItem(Ordered):
     """One product of the Luma Ramadan delivery offer. Only what customers may see: never store costs or margins here."""
     CAKE, DRINK = 'cake', 'drink'
@@ -307,6 +390,13 @@ class OfferItem(Ordered):
     name_en = models.CharField('name (English)', max_length=60)
     name_ar = models.CharField('name (Arabic)', max_length=60)
     price = models.DecimalField('price (KD)', max_digits=6, decimal_places=3, validators=[MinValueValidator(0)])
+    size_en = models.CharField('size (English)', max_length=80, blank=True, help_text='Optional. Example: serves 8 to 10')
+    size_ar = models.CharField('size (Arabic)', max_length=80, blank=True)
+    allergens_en = models.CharField(
+        'allergens (English)', max_length=200, blank=True,
+        help_text='Needed before customers can pre-order it. Example: Milk, eggs, gluten, nuts. Write "None" if there are none.',
+    )
+    allergens_ar = models.CharField('allergens (Arabic)', max_length=200, blank=True)
     image = image_field('offer', 'Cakes: landscape, about 1400px wide. Drinks: portrait, about 600px wide.')
     image_builtin = builtin_field()
 
@@ -316,6 +406,10 @@ class OfferItem(Ordered):
 
     def __str__(self):
         return self.name_en
+
+    @property
+    def can_order(self):
+        return bool(self.is_active and self.price and self.allergens_en and self.allergens_ar)
 
     def clean(self):
         if not self.image and not self.image_builtin:

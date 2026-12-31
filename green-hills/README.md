@@ -71,6 +71,8 @@ No rebuild is needed.
 | **Page texts** | every heading and paragraph in English and Arabic. Filter by section on the right. Put `*stars*` around words in a title to make them green italic. Select texts → *Restore the original text* to undo |
 | **Videos** | upload/replace reels, captions, order, hide; pick which three play in the top banner |
 | **Cuisines** | add new cuisines, change photo, tagline and sample menu dishes |
+| **Menu packages** | the live BBQ stations and Wok n Roll set menus: names, price per guest, photo, what is included (one item per line, English and Arabic) |
+| **Wok n Roll dishes / menu categories** | the full Wok n Roll menu: price, photo, hide or add dishes. An empty price is simply not shown |
 | **Service styles / Event types** | change names, descriptions, photos, order, hide (these can't be added: their ids are saved with bookings) |
 | **Ramadan packages** | add / edit / hide, with photos |
 | **Luma Ramadan offer items** | the cakes and iced drinks: names, prices, photos, order. Hide all of them and the whole section disappears. Its headings and dates are under **Page texts → Luma Ramadan offer** |
@@ -109,6 +111,20 @@ Until this is set, the admin shows a warning on every upload page. Locally, uplo
 **Email alerts (optional):** copy `backend/.env.example` to `backend/.env`, set
 `BOOKING_NOTIFY_EMAILS` and the SMTP settings, and every new booking is emailed to the team.
 
+## Luma pre-orders (`/luma`)
+
+Customers pre-order the cakes and iced drinks for delivery and pay **cash**. Everything is managed in `/admin`:
+
+1. **Luma Ramadan offer items** (Content): the one product list, used by the homepage and the order page. Add **allergens** in
+   English and Arabic: an item can only be ordered once they are filled in.
+2. **Offer settings** (Luma): cakes per day, optional drinks limit, cutoff, first and last dates, and the *Accept orders* switch.
+   The *Still missing* list shows what is left; orders cannot open until it is empty.
+3. **Delivery areas**: enter a fee for each area (0 = free). Areas without a fee are hidden from customers.
+4. **Orders**: change status, record cash, and export the orders or a *Kitchen list* (totals per day).
+
+While orders are closed, customers see "Pre-orders open soon". Staff signed in to the admin see a preview at `/luma`.
+New orders are emailed to `BOOKING_NOTIFY_EMAILS`.
+
 ## Going live on Render
 
 The repository includes `render.yaml` (at the repository root) and `green-hills/build.sh`.
@@ -139,5 +155,5 @@ domain to `DJANGO_ALLOWED_HOSTS` and `DJANGO_CSRF_TRUSTED_ORIGINS` (with `https:
 ## Tests
 
 ```bash
-cd backend && python manage.py test bookings content
+cd backend && python manage.py test bookings content luma
 ```
