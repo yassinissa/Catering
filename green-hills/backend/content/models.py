@@ -300,11 +300,11 @@ class RamadanPackage(Ordered):
 
 
 class MenuPackage(Ordered):
-    """A priced catering package: a live station or a Wok n Roll set menu. The website shows them in "Menus"."""
-    LIVE, WNR = 'live', 'wnr'
-    GROUPS = [(LIVE, 'Live BBQ & stations'), (WNR, 'Wok n Roll')]
+    """A priced catering package: a BBQ, burger or mezze station, or a Japanese & Chinese one. The website shows them in one list, "Menus"."""
+    LIVE, ASIAN = 'live', 'asian'
+    GROUPS = [(LIVE, 'BBQ & other stations (price shown as "from")'), (ASIAN, 'Japanese & Chinese (fixed price, with dish photos)')]
 
-    group = models.CharField('shown under', max_length=10, choices=GROUPS)
+    group = models.CharField('type', max_length=10, choices=GROUPS)
     name_en = models.CharField('name (English)', max_length=80)
     name_ar = models.CharField('name (Arabic)', max_length=80)
     text_en = models.CharField('short description (English)', max_length=200, blank=True)
@@ -323,8 +323,7 @@ class MenuPackage(Ordered):
     )
     image = image_field('menus', 'Optional. Landscape, about 1400px wide. Without one, the package shows as text only.')
 
-    class Meta:
-        ordering = ['group', 'order', 'id']
+    class Meta(Ordered.Meta):
         verbose_name = 'menu package'
 
     def __str__(self):
@@ -349,13 +348,13 @@ class PackageSection(models.Model):
 
 
 class MenuCategory(Ordered):
-    """A heading of the full Wok n Roll catering menu."""
+    """A heading of the full Japanese & Chinese catering menu."""
     name_en = models.CharField('name (English)', max_length=60)
     name_ar = models.CharField('name (Arabic)', max_length=60)
 
     class Meta(Ordered.Meta):
-        verbose_name = 'Wok n Roll menu category'
-        verbose_name_plural = 'Wok n Roll menu categories'
+        verbose_name = 'Japanese & Chinese menu category'
+        verbose_name_plural = 'Japanese & Chinese menu categories'
 
     def __str__(self):
         return self.name_en
@@ -374,8 +373,8 @@ class MenuDish(Ordered):
 
     class Meta:
         ordering = ['category__order', 'category_id', 'order', 'id']
-        verbose_name = 'Wok n Roll dish'
-        verbose_name_plural = 'Wok n Roll dishes'
+        verbose_name = 'Japanese & Chinese dish'
+        verbose_name_plural = 'Japanese & Chinese dishes'
 
     def __str__(self):
         return self.name_en

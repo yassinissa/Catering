@@ -846,7 +846,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .service-card p { color: rgba(238, 241, 232, 0.82); font-size: 15.5px; max-width: 40ch; }
 
 /* ── Menus & packages ───────────────────────────────────── */
-.menus-note { color: var(--on-dark-2); margin-bottom: 20px; }
 .packages { border-top: 1px solid var(--line-dark-2); }
 .package { border-bottom: 1px solid var(--line-dark-2); }
 .package h3 { font: inherit; }

@@ -86,8 +86,8 @@ class MenuTests(TestCase):
                 ('live', 'Live BBQ Station', '10.000'), ('live', 'Live Classic BBQ Station', '15.000'),
                 ('live', 'Live Signature BBQ Station', '17.000'), ('live', 'Live Premium BBQ Station', '20.000'),
                 ('live', 'Burger Station', '12.000'), ('live', 'Fryer Station', '5.000'), ('live', 'Mezze Station', '5.000'),
-                ('wnr', 'Wok n Roll 15 KD menu', '15.000'), ('wnr', 'Wok n Roll 20 KD menu', '20.000'),
-                ('wnr', 'Wok n Roll 25 KD menu', '25.000'), ('wnr', 'Wok n Roll 30 KD menu', '30.000'),
+                ('asian', 'Japanese & Chinese Live Station', '15.000'), ('asian', 'Classic Japanese & Chinese Live Station', '20.000'),
+                ('asian', 'Signature Japanese & Chinese Live Station', '25.000'), ('asian', 'Premium Japanese & Chinese Live Station', '30.000'),
             ],
         )
         for p in packages:
@@ -111,15 +111,15 @@ class MenuTests(TestCase):
         for path in photos.values():
             self.assertTrue((settings.BASE_DIR.parent / 'frontend' / 'public' / 'media' / path).is_file(), path)
         packages = {p['name']['en']: p['photos'] for p in self.client.get('/api/content/').json()['packages']}
-        self.assertEqual(len(packages['Wok n Roll 15 KD menu']), 15)
-        self.assertEqual(packages['Wok n Roll 15 KD menu'][0]['image'], 'dishes/salmon-jalapeno.jpg')
+        self.assertEqual(len(packages['Japanese & Chinese Live Station']), 15)
+        self.assertEqual(packages['Japanese & Chinese Live Station'][0]['image'], 'dishes/salmon-jalapeno.jpg')
         self.assertEqual(packages['Live BBQ Station'], [])
 
     def test_hidden_menus_are_left_out(self):
         MenuPackage.objects.filter(group='live').update(is_active=False)
         MenuDish.objects.update(is_active=False)
         d = self.client.get('/api/content/').json()
-        self.assertEqual({p['group'] for p in d['packages']}, {'wnr'})
+        self.assertEqual({p['group'] for p in d['packages']}, {'asian'})
         self.assertFalse(d['hasFullMenu'])
         self.assertEqual(self.client.get('/api/menu/').json(), {'categories': []})
 
@@ -138,6 +138,13 @@ class MenuTests(TestCase):
         p.is_active = False
         p.save()
         self.assertEqual(book(p.pk), '')  # hidden while the customer was filling in the form
+
+    def test_menus_do_not_name_the_restaurant(self):
+        content = self.client.get('/api/content/').json()
+        texts = [v for t in SiteText.objects.filter(section='menus') for v in (t.en, t.ar, t.default_en, t.default_ar)]
+        shown = json.dumps([content['packages'], self.client.get('/api/menu/').json(), texts], ensure_ascii=False)
+        for brand in ('Wok n Roll', 'wnr', 'ووك أند رول'):
+            self.assertNotIn(brand, shown)
 
     def test_menu_texts_sit_after_the_services_texts(self):
         keys = list(SiteText.objects.values_list('key', flat=True))

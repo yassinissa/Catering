@@ -111,7 +111,7 @@ TEXT_NAMES = {
     'menu': 'Menu button', 'close': 'Close button', 'book': '"Book" button',
     'cakesTitle': 'Cakes heading', 'cakeTag': 'Label on each cake', 'drinksTitle': 'Drinks heading',
     'perGuest': '"per guest" label', 'from': '"from" label', 'onRequest': 'Shown when a package has no price',
-    'liveNote': 'Note under Live BBQ & stations', 'wnrNote': 'Note under Wok n Roll', 'fullTitle': 'Full menu heading',
+    'fullTitle': 'Full menu heading',
     'fullLead': 'Full menu paragraph', 'fullOpen': 'Full menu button',
     'openLabel': 'Pre-orders label', 'open': 'Pre-orders date', 'launchLabel': 'Launch label', 'launch': 'Launch date',
 }

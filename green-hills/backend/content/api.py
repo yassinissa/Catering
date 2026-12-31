@@ -35,7 +35,7 @@ def _dish_photos():
 
 def _package(p, photos):
     # "3 × Dragon Maki" → the photo of Dragon Maki
-    names = [line.split('×')[-1].strip() for s in p.sections.all() for line in _lines(s.items_en)] if p.group == p.WNR else []
+    names = [line.split('×')[-1].strip() for s in p.sections.all() for line in _lines(s.items_en)] if p.group == p.ASIAN else []
     return {
         'photos': [photos[n] for n in dict.fromkeys(names) if n in photos],
         'id': p.pk, 'group': p.group, 'name': _bi(p.name_en, p.name_ar), 'text': _bi(p.text_en, p.text_ar),
@@ -48,7 +48,7 @@ def _package(p, photos):
 
 
 def full_menu():
-    """The whole Wok n Roll menu. Loaded only when a visitor opens it, because it is long."""
+    """The whole Japanese & Chinese menu. Loaded only when a visitor opens it, because it is long."""
     dishes = Prefetch('dishes', MenuDish.objects.filter(is_active=True))
     categories = [
         {
